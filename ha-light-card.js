@@ -262,7 +262,7 @@ nt.elementStyles = [], nt.shadowRootOptions = { mode: "open" }, nt[ut("elementPr
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Ut = globalThis, ee = (e) => e, It = Ut.trustedTypes, ie = It ? It.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, he = "$lit$", V = `lit$${Math.random().toFixed(9).slice(2)}$`, de = "?" + V, Pe = `<${de}>`, J = document, bt = () => J.createComment(""), _t = (e) => e === null || typeof e != "object" && typeof e != "function", Kt = Array.isArray, Te = (e) => Kt(e) || typeof e?.[Symbol.iterator] == "function", Dt = `[ 	
+const Ut = globalThis, ee = (e) => e, It = Ut.trustedTypes, ie = It ? It.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, he = "$lit$", j = `lit$${Math.random().toFixed(9).slice(2)}$`, de = "?" + j, Pe = `<${de}>`, J = document, bt = () => J.createComment(""), _t = (e) => e === null || typeof e != "object" && typeof e != "function", Kt = Array.isArray, Te = (e) => Kt(e) || typeof e?.[Symbol.iterator] == "function", Dt = `[ 	
 \f\r]`, pt = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, se = /-->/g, ne = />/g, X = RegExp(`>|${Dt}(?:([^\\s"'>=/]+)(${Dt}*=${Dt}*(?:[^ 	
 \f\r"'\`<>=]|("|')|))|$)`, "g"), oe = /'/g, re = /"/g, pe = /^(?:script|style|textarea|title)$/i, Ie = (e) => (t, ...i) => ({ _$litType$: e, strings: t, values: i }), c = Ie(1), ot = Symbol.for("lit-noChange"), C = Symbol.for("lit-nothing"), ae = /* @__PURE__ */ new WeakMap(), Z = J.createTreeWalker(J, 129);
 function ge(e, t) {
@@ -277,7 +277,7 @@ const Le = (e, t) => {
     let d, h, p = -1, b = 0;
     for (; b < l.length && (o.lastIndex = b, h = o.exec(l), h !== null); ) b = o.lastIndex, o === pt ? h[1] === "!--" ? o = se : h[1] !== void 0 ? o = ne : h[2] !== void 0 ? (pe.test(h[2]) && (n = RegExp("</" + h[2], "g")), o = X) : h[3] !== void 0 && (o = X) : o === X ? h[0] === ">" ? (o = n ?? pt, p = -1) : h[1] === void 0 ? p = -2 : (p = o.lastIndex - h[2].length, d = h[1], o = h[3] === void 0 ? X : h[3] === '"' ? re : oe) : o === re || o === oe ? o = X : o === se || o === ne ? o = pt : (o = X, n = void 0);
     const g = o === X && e[a + 1].startsWith("/>") ? " " : "";
-    r += o === pt ? l + Pe : p >= 0 ? (s.push(d), l.slice(0, p) + he + l.slice(p) + V + g) : l + V + (p === -2 ? a : g);
+    r += o === pt ? l + Pe : p >= 0 ? (s.push(d), l.slice(0, p) + he + l.slice(p) + j + g) : l + j + (p === -2 ? a : g);
   }
   return [ge(e, r + (e[i] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), s];
 };
@@ -294,11 +294,11 @@ class mt {
     for (; (n = Z.nextNode()) !== null && l.length < a; ) {
       if (n.nodeType === 1) {
         if (n.hasAttributes()) for (const p of n.getAttributeNames()) if (p.endsWith(he)) {
-          const b = h[o++], g = n.getAttribute(p).split(V), _ = /([.?@])?(.*)/.exec(b);
+          const b = h[o++], g = n.getAttribute(p).split(j), _ = /([.?@])?(.*)/.exec(b);
           l.push({ type: 1, index: r, name: _[2], strings: g, ctor: _[1] === "." ? De : _[1] === "?" ? Oe : _[1] === "@" ? He : Rt }), n.removeAttribute(p);
-        } else p.startsWith(V) && (l.push({ type: 6, index: r }), n.removeAttribute(p));
+        } else p.startsWith(j) && (l.push({ type: 6, index: r }), n.removeAttribute(p));
         if (pe.test(n.tagName)) {
-          const p = n.textContent.split(V), b = p.length - 1;
+          const p = n.textContent.split(j), b = p.length - 1;
           if (b > 0) {
             n.textContent = It ? It.emptyScript : "";
             for (let g = 0; g < b; g++) n.append(p[g], bt()), Z.nextNode(), l.push({ type: 2, index: ++r });
@@ -308,7 +308,7 @@ class mt {
       } else if (n.nodeType === 8) if (n.data === de) l.push({ type: 2, index: r });
       else {
         let p = -1;
-        for (; (p = n.data.indexOf(V, p + 1)) !== -1; ) l.push({ type: 7, index: r }), p += V.length - 1;
+        for (; (p = n.data.indexOf(j, p + 1)) !== -1; ) l.push({ type: 7, index: r }), p += j.length - 1;
       }
       r++;
     }
@@ -534,7 +534,7 @@ const lt = (e) => (t, i) => {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Fe = { attribute: !0, type: String, converter: Tt, reflect: !1, hasChanged: zt }, je = (e = Fe, t, i) => {
+const Fe = { attribute: !0, type: String, converter: Tt, reflect: !1, hasChanged: zt }, Ve = (e = Fe, t, i) => {
   const { kind: s, metadata: n } = i;
   let r = globalThis.litPropertyMetadata.get(n);
   if (r === void 0 && globalThis.litPropertyMetadata.set(n, r = /* @__PURE__ */ new Map()), s === "setter" && ((e = Object.create(e)).wrapped = !0), r.set(i.name, e), s === "accessor") {
@@ -556,7 +556,7 @@ const Fe = { attribute: !0, type: String, converter: Tt, reflect: !1, hasChanged
   throw Error("Unsupported decorator location: " + s);
 };
 function v(e) {
-  return (t, i) => typeof i == "object" ? je(e, t, i) : ((s, n, r) => {
+  return (t, i) => typeof i == "object" ? Ve(e, t, i) : ((s, n, r) => {
     const o = n.hasOwnProperty(r);
     return n.constructor.createProperty(r, s), o ? Object.getOwnPropertyDescriptor(n, r) : void 0;
   })(e, t, i);
@@ -619,7 +619,7 @@ const A = (e, t, i, s) => {
 function R(e) {
   return e ? Array.isArray(e) ? e.filter((t) => typeof t == "string" && t.trim().length > 0).map((t) => t.trim()) : typeof e == "string" && e.trim().length > 0 ? [e.trim()] : [] : [];
 }
-function jt(e, t) {
+function Vt(e, t) {
   const i = R(e), s = [], n = /* @__PURE__ */ new Set();
   for (const r of i) {
     const a = t?.[r]?.attributes?.entity_id;
@@ -630,7 +630,7 @@ function jt(e, t) {
   }
   return s;
 }
-function Ve(e) {
+function je(e) {
   if (e == null || e === "") return;
   if (typeof e == "number")
     return e > 0 ? `${e}px` : void 0;
@@ -661,7 +661,7 @@ function _e(e, t = 2e3, i = 6500) {
 function qe(e, t) {
   if (!t || !e)
     return { minKelvin: 2e3, maxKelvin: 6500 };
-  const i = R(e.entity), s = Array.isArray(e.entities) ? e.entities.map((d) => typeof d == "string" ? d : d?.entity).filter((d) => typeof d == "string" && d.trim().length > 0) : [], n = jt(e.entity, t), r = Array.from(/* @__PURE__ */ new Set([...i, ...s, ...n])), a = r.find((d) => {
+  const i = R(e.entity), s = Array.isArray(e.entities) ? e.entities.map((d) => typeof d == "string" ? d : d?.entity).filter((d) => typeof d == "string" && d.trim().length > 0) : [], n = Vt(e.entity, t), r = Array.from(/* @__PURE__ */ new Set([...i, ...s, ...n])), a = r.find((d) => {
     const h = t[d], p = h?.attributes;
     return h?.state === "on" && p && (p.min_color_temp_kelvin || p.max_color_temp_kelvin || p.min_mireds || p.max_mireds);
   }) || r.find((d) => {
@@ -834,7 +834,7 @@ const S = {
   flash: "M7,2V13H10V22L17,10H13L17,2H7Z",
   pencil: "M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z"
 };
-function Vt(e, t = 24) {
+function jt(e, t = 24) {
   return c`
     <svg viewBox="0 0 24 24" style="width:${t}px; height:${t}px; display:block; fill:currentColor;">
       <path d="${e}" />
@@ -846,7 +846,7 @@ function me(e, t = S.palette) {
   const i = e.toLowerCase();
   return i.includes("pencil") || i.includes("edit") ? S.pencil : i.includes("bed") ? S.bed : i.includes("bulb") || i.includes("light") ? S.lightbulb : i.includes("sun") || i.includes("day") || i.includes("adaptive") ? S.sun : i.includes("sunset") || i.includes("dusk") || i.includes("relax") ? S.sunset : i.includes("night") || i.includes("moon") ? S.night : i.includes("book") || i.includes("read") ? S.book : i.includes("flash") || i.includes("energy") || i.includes("bolt") ? S.flash : i.includes("temp") || i.includes("thermometer") ? S.thermometer : i.includes("palette") || i.includes("color") ? S.palette : i.includes("power") ? S.power : i.includes("bright") ? S.brightness : t;
 }
-function j(e, t, i = 22) {
+function V(e, t, i = 22) {
   if (e && customElements.get("ha-icon"))
     return c`
       <ha-icon
@@ -855,7 +855,7 @@ function j(e, t, i = 22) {
       ></ha-icon>
     `;
   const s = me(e, t);
-  return Vt(s, i);
+  return jt(s, i);
 }
 var Xe = Object.defineProperty, Ze = Object.getOwnPropertyDescriptor, tt = (e, t, i, s) => {
   for (var n = s > 1 ? void 0 : s ? Ze(t, i) : t, r = e.length - 1, o; r >= 0; r--)
@@ -1177,7 +1177,7 @@ let Q = class extends D {
     return c`
       <button part="button" title=${this.name}>
         <span class="preset-icon" style="color: ${this.color};">
-          ${Vt(e, 16)}
+          ${jt(e, 16)}
         </span>
         <span>${this.name}</span>
       </button>
@@ -1467,7 +1467,7 @@ let y = class extends D {
     s && o.push("brightness"), n && o.push("temp"), r && o.push("color"), o.length > 0 && !o.includes(this._mode) && (this._mode = o[0]);
   }
   _getImageCanvasHeight() {
-    return Ve(
+    return je(
       this._config?.light_selection_image_height ?? this._config?.image_height
     );
   }
@@ -1603,7 +1603,7 @@ let y = class extends D {
           y: d !== void 0 && !isNaN(d) ? Math.max(0, Math.min(100, d)) : void 0
         };
       }
-    }) : jt(this._config.entity, this.hass?.states).map((i) => {
+    }) : Vt(this._config.entity, this.hass?.states).map((i) => {
       const s = this.hass?.states[i], n = s?.attributes?.friendly_name || i.replace(/^[^.]+\./, "").replace(/_/g, " "), r = s?.attributes?.icon;
       return {
         entity: i,
@@ -1787,7 +1787,7 @@ let y = class extends D {
             @click=${(p) => this._handleCustomToggle(t, p)}
             title="${r}"
           >
-            ${j(o, S.lightbulb, 20)}
+            ${V(o, S.lightbulb, 20)}
           </ha-light-action-button>
         `;
     })}
@@ -1957,7 +1957,7 @@ let y = class extends D {
     e.brightness !== void 0 && (t.brightness_pct = e.brightness), e.kelvin !== void 0 ? t.color_temp_kelvin = e.kelvin : i && (t.rgb_color = [i.r, i.g, i.b]), e.effect && (t.effect = e.effect), this.hass.callService("light", "turn_on", t);
   }
   _kelvinMatches(e, t) {
-    return Math.abs(e - t) <= 10;
+    return Math.abs(e - t) <= 25;
   }
   _isPresetActive(e, t) {
     if (!t.isOn) return !1;
@@ -2256,7 +2256,7 @@ let y = class extends D {
           style="${a ? `--light-active-color: ${d};` : ""}"
         >
           <span class="light-circle-icon">
-            ${j(e.icon, S.lightbulb, 28)}
+            ${V(e.icon, S.lightbulb, 28)}
           </span>
         </div>
         ${h ? c`
@@ -2312,7 +2312,7 @@ let y = class extends D {
               style="color: ${o ? "var(--primary-text)" : "var(--secondary-text)"};"
               @click=${this._fireMoreInfo}
             >
-              ${j(q, S.bed, 28)}
+              ${V(q, S.bed, 28)}
             </div>
             <div class="header-text-group">
               <div class="title">${_}</div>
@@ -2323,7 +2323,7 @@ let y = class extends D {
                         title="Click to edit value"
                       >
                         <span>${L}</span>
-                        <span class="subtitle-edit-icon">${Vt(S.pencil, 12)}</span>
+                        <span class="subtitle-edit-icon">${jt(S.pencil, 12)}</span>
                       </div>
                     ` : c`
                       <div class="subtitle">${L}</div>
@@ -2340,7 +2340,7 @@ let y = class extends D {
                     @click=${this._toggleAdaptiveLighting}
                     title="Adaptive Lighting"
                   >
-                    ${j(this._config.adaptive_lighting_icon, S.sun, 22)}
+                    ${V(this._config.adaptive_lighting_icon, S.sun, 22)}
                   </ha-light-action-button>
                 ` : null}
             <ha-light-action-button
@@ -2349,7 +2349,7 @@ let y = class extends D {
               @click=${this._togglePower}
               title="Power Toggle"
             >
-              ${j(this._config.power_icon, S.power, 22)}
+              ${V(this._config.power_icon, S.power, 22)}
             </ha-light-action-button>
           </div>
         </div>
@@ -2447,7 +2447,7 @@ let y = class extends D {
                                 @click=${() => this._setMode("brightness")}
                                 title="Brightness"
                               >
-                                ${j(this._config.brightness_icon, S.brightness, 20)}
+                                ${V(this._config.brightness_icon, S.brightness, 20)}
                               </ha-light-action-button>
                             ` : null}
                         ${Y ? c`
@@ -2461,7 +2461,7 @@ let y = class extends D {
                                 @click=${() => this._setMode("temp")}
                                 title="Color Temperature"
                               >
-                                ${j(this._config.temperature_icon, S.thermometer, 20)}
+                                ${V(this._config.temperature_icon, S.thermometer, 20)}
                               </ha-light-action-button>
                             ` : null}
                         ${st ? c`
@@ -2475,7 +2475,7 @@ let y = class extends D {
                                 @click=${() => this._setMode("color")}
                                 title="Color"
                               >
-                                ${j(this._config.color_icon, S.palette, 20)}
+                                ${V(this._config.color_icon, S.palette, 20)}
                               </ha-light-action-button>
                             ` : null}
                       </div>
@@ -3125,22 +3125,57 @@ let w = class extends D {
   constructor() {
     super(...arguments), this._mainEntitySearch = "", this._mainEntityDropdownOpen = !1, this._adaptiveSearch = "", this._adaptiveDropdownOpen = !1, this._addLightSearch = "", this._addLightDropdownOpen = !1, this._uploadError = "", this._isDraggingFile = !1, this._newToggleEntities = "", this._newToggleIcon = "", this._newToggleName = "", this._newBrightnessSubpreset = "", this._newTempSubpreset = "", this._newColorSubpreset = "#FF9500", this._addPresetMode = "closed", this._scenePresetSearch = "", this._dragReorderList = null, this._dragReorderIndex = null, this._dragOverIndex = null, this._onReorderMoveBound = (e) => this._onReorderMove(e), this._onReorderUpBound = (e) => this._onReorderUp(e);
   }
+  connectedCallback() {
+    super.connectedCallback(), customElements.get("ha-icon-picker") || (window.loadCardHelpers?.()?.then(() => {
+      this.requestUpdate();
+    }), customElements.whenDefined?.("ha-icon-picker")?.then(() => {
+      this.requestUpdate();
+    }));
+  }
   disconnectedCallback() {
     super.disconnectedCallback(), window.removeEventListener("pointermove", this._onReorderMoveBound), window.removeEventListener("pointerup", this._onReorderUpBound), window.removeEventListener("pointercancel", this._onReorderUpBound);
   }
   setConfig(e) {
     this._config = e;
   }
+  _updateConfigValue(e, t) {
+    if (!this._config || !this.hass || this._config[e] === t) return;
+    const i = {
+      ...this._config,
+      [e]: t
+    };
+    (t === "" || t === void 0) && delete i[e], this._config = i, A(this, "config-changed", { config: this._config });
+  }
   _valueChanged(e) {
     if (!this._config || !this.hass) return;
     const t = e.target, i = t.configValue;
     let s = t.type === "checkbox" ? t.checked : e.detail?.value ?? t.value;
-    if (t.type === "number" && (s = s === "" ? void 0 : Number(s)), this._config[i] === s) return;
-    const n = {
-      ...this._config,
-      [i]: s
-    };
-    (s === "" || s === void 0) && delete n[i], this._config = n, A(this, "config-changed", { config: this._config });
+    t.type === "number" && (s = s === "" ? void 0 : Number(s)), this._updateConfigValue(i, s);
+  }
+  _renderIconPicker(e, t, i) {
+    return customElements.get("ha-icon-picker") ? c`
+        <ha-icon-picker
+          .hass=${this.hass}
+          .value=${e || ""}
+          .configValue=${i?.configValue}
+          .placeholder=${i?.placeholder}
+          class=${i?.className || ""}
+          title=${i?.title || ""}
+          @value-changed=${(s) => {
+      t(s.detail?.value ?? "");
+    }}
+        ></ha-icon-picker>
+      ` : c`
+      <input
+        type="text"
+        class=${i?.className || "entity-icon-input"}
+        .value=${e || ""}
+        .configValue=${i?.configValue}
+        placeholder=${i?.placeholder || "mdi:lightbulb"}
+        title=${i?.title || "MDI icon (e.g. mdi:lightbulb)"}
+        @input=${(s) => t(s.target.value)}
+      />
+    `;
   }
   _getFilteredHassEntities(e, t) {
     const i = this.hass?.states || {}, s = e.trim().toLowerCase(), n = Object.values(i).filter((r) => {
@@ -3185,7 +3220,7 @@ let w = class extends D {
     e ? t.adaptive_lighting_entity = e : delete t.adaptive_lighting_entity, this._config = t, this._adaptiveSearch = "", this._adaptiveDropdownOpen = !1, A(this, "config-changed", { config: this._config }), this.requestUpdate();
   }
   _getEffectiveSelectionEntities() {
-    return this._config ? Array.isArray(this._config.entities) ? this._config.entities : jt(this._config.entity, this.hass?.states) : [];
+    return this._config ? Array.isArray(this._config.entities) ? this._config.entities : Vt(this._config.entity, this.hass?.states) : [];
   }
   _commitSelectionEntities(e) {
     this._config && (this._config = {
@@ -3951,14 +3986,15 @@ let w = class extends D {
                         placeholder="Preset Name"
                         title="Preset display name"
                       />
-                      <input
-                        type="text"
-                        class="entity-icon-input"
-                        .value=${o.icon || ""}
-                        @input=${(g) => this._updatePresetField(a, "icon", g.target.value)}
-                        placeholder="mdi:palette"
-                        title="MDI icon (e.g. mdi:weather-sunset)"
-                      />
+                      ${this._renderIconPicker(
+        o.icon,
+        (g) => this._updatePresetField(a, "icon", g),
+        {
+          placeholder: "mdi:palette",
+          className: "entity-icon-input",
+          title: "MDI icon (e.g. mdi:weather-sunset)"
+        }
+      )}
                       <div class="entity-item-actions">
                         <button
                           type="button"
@@ -4306,13 +4342,11 @@ let w = class extends D {
         <!-- Main Header Icon -->
         <div class="form-row">
           <label>Main Header Icon (Optional)</label>
-          <input
-            type="text"
-            .value=${this._config.icon || ""}
-            .configValue=${"icon"}
-            @input=${this._valueChanged}
-            placeholder="mdi:bed"
-          />
+          ${this._renderIconPicker(
+      this._config.icon,
+      (t) => this._updateConfigValue("icon", t),
+      { placeholder: "mdi:bed", configValue: "icon" }
+    )}
         </div>
 
         <!-- Section: Custom Button Icons -->
@@ -4321,58 +4355,48 @@ let w = class extends D {
         <div class="form-row-grid">
           <div class="form-row">
             <label>Adaptive Lighting Icon</label>
-            <input
-              type="text"
-              .value=${this._config.adaptive_lighting_icon || ""}
-              .configValue=${"adaptive_lighting_icon"}
-              @input=${this._valueChanged}
-              placeholder="mdi:weather-sunny"
-            />
+            ${this._renderIconPicker(
+      this._config.adaptive_lighting_icon,
+      (t) => this._updateConfigValue("adaptive_lighting_icon", t),
+      { placeholder: "mdi:weather-sunny", configValue: "adaptive_lighting_icon" }
+    )}
           </div>
           <div class="form-row">
             <label>Power Button Icon</label>
-            <input
-              type="text"
-              .value=${this._config.power_icon || ""}
-              .configValue=${"power_icon"}
-              @input=${this._valueChanged}
-              placeholder="mdi:power"
-            />
+            ${this._renderIconPicker(
+      this._config.power_icon,
+      (t) => this._updateConfigValue("power_icon", t),
+      { placeholder: "mdi:power", configValue: "power_icon" }
+    )}
           </div>
         </div>
 
         <div class="form-row-grid">
           <div class="form-row">
             <label>Brightness Button Icon</label>
-            <input
-              type="text"
-              .value=${this._config.brightness_icon || ""}
-              .configValue=${"brightness_icon"}
-              @input=${this._valueChanged}
-              placeholder="mdi:brightness-6"
-            />
+            ${this._renderIconPicker(
+      this._config.brightness_icon,
+      (t) => this._updateConfigValue("brightness_icon", t),
+      { placeholder: "mdi:brightness-6", configValue: "brightness_icon" }
+    )}
           </div>
           <div class="form-row">
             <label>Temperature Button Icon</label>
-            <input
-              type="text"
-              .value=${this._config.temperature_icon || this._config.temp_icon || ""}
-              .configValue=${"temperature_icon"}
-              @input=${this._valueChanged}
-              placeholder="mdi:thermometer"
-            />
+            ${this._renderIconPicker(
+      this._config.temperature_icon || this._config.temp_icon,
+      (t) => this._updateConfigValue("temperature_icon", t),
+      { placeholder: "mdi:thermometer", configValue: "temperature_icon" }
+    )}
           </div>
         </div>
 
         <div class="form-row">
           <label>Color Button Icon</label>
-          <input
-            type="text"
-            .value=${this._config.color_icon || ""}
-            .configValue=${"color_icon"}
-            @input=${this._valueChanged}
-            placeholder="mdi:palette"
-          />
+          ${this._renderIconPicker(
+      this._config.color_icon,
+      (t) => this._updateConfigValue("color_icon", t),
+      { placeholder: "mdi:palette", configValue: "color_icon" }
+    )}
         </div>
 
         <!-- Section: Settings -->
@@ -4783,14 +4807,15 @@ let w = class extends D {
                               placeholder=${p}
                               title="Hand-editable display label (leave blank for default)"
                             />
-                            <input
-                              type="text"
-                              class="entity-icon-input"
-                              .value=${a ?? ""}
-                              @input=${(m) => this._updateEntityField(n, "icon", m.target.value)}
-                              placeholder=${b}
-                              title="Optional MDI icon (e.g. mdi:lamp)"
-                            />
+                            ${this._renderIconPicker(
+          a,
+          (m) => this._updateEntityField(n, "icon", m),
+          {
+            placeholder: b,
+            className: "entity-icon-input",
+            title: "Optional MDI icon (e.g. mdi:lamp)"
+          }
+        )}
                             <div class="entity-item-actions">
                               <button
                                 type="button"
@@ -4945,12 +4970,11 @@ let w = class extends D {
             <div class="form-row-grid">
               <div class="form-row">
                 <label style="font-size: 12px;">Icon (Optional)</label>
-                <input
-                  type="text"
-                  .value=${this._newToggleIcon}
-                  @input=${(t) => this._newToggleIcon = t.target.value}
-                  placeholder="mdi:lamp"
-                />
+                ${this._renderIconPicker(
+      this._newToggleIcon,
+      (t) => this._newToggleIcon = t,
+      { placeholder: "mdi:lamp" }
+    )}
               </div>
               <div class="form-row">
                 <label style="font-size: 12px;">Label / Tooltip (Optional)</label>
@@ -5390,6 +5414,19 @@ w.styles = at`
       font-size: 12px !important;
       border-radius: 6px !important;
       background: rgba(0, 0, 0, 0.25) !important;
+    }
+
+    ha-icon-picker {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      --mdc-theme-primary: #f59e0b;
+    }
+
+    .entity-row-top ha-icon-picker {
+      width: 150px;
+      min-width: 110px;
+      flex-shrink: 0;
     }
 
     .entity-row-bottom {

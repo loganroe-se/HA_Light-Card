@@ -97,6 +97,18 @@ export class HaLightCardEditor extends LitElement implements LovelaceCardEditor 
   private _onReorderMoveBound = (e: PointerEvent) => this._onReorderMove(e);
   private _onReorderUpBound = (e: PointerEvent) => this._onReorderUp(e);
 
+  public override connectedCallback(): void {
+    super.connectedCallback();
+    if (!customElements.get("ha-icon-picker")) {
+      (window as any).loadCardHelpers?.()?.then(() => {
+        this.requestUpdate();
+      });
+      customElements.whenDefined?.("ha-icon-picker")?.then(() => {
+        this.requestUpdate();
+      });
+    }
+  }
+
   public override disconnectedCallback(): void {
     super.disconnectedCallback();
     window.removeEventListener("pointermove", this._onReorderMoveBound);
@@ -108,16 +120,8 @@ export class HaLightCardEditor extends LitElement implements LovelaceCardEditor 
     this._config = config;
   }
 
-  private _valueChanged(ev: CustomEvent | Event): void {
+  private _updateConfigValue(configValue: string, value: any): void {
     if (!this._config || !this.hass) return;
-    const target = ev.target as any;
-    const configValue = target.configValue;
-    let value = target.type === "checkbox" ? target.checked : ((ev as CustomEvent).detail?.value ?? target.value);
-
-    if (target.type === "number") {
-      value = value === "" ? undefined : Number(value);
-    }
-
     if (this._config[configValue] === value) return;
 
     const newConfig = {
@@ -131,6 +135,57 @@ export class HaLightCardEditor extends LitElement implements LovelaceCardEditor 
 
     this._config = newConfig;
     fireEvent(this, "config-changed", { config: this._config });
+  }
+
+  private _valueChanged(ev: CustomEvent | Event): void {
+    if (!this._config || !this.hass) return;
+    const target = ev.target as any;
+    const configValue = target.configValue;
+    let value = target.type === "checkbox" ? target.checked : ((ev as CustomEvent).detail?.value ?? target.value);
+
+    if (target.type === "number") {
+      value = value === "" ? undefined : Number(value);
+    }
+
+    this._updateConfigValue(configValue, value);
+  }
+
+  private _renderIconPicker(
+    value: string | undefined,
+    onValueChanged: (val: string) => void,
+    options?: {
+      placeholder?: string;
+      configValue?: string;
+      className?: string;
+      title?: string;
+    }
+  ) {
+    if (customElements.get("ha-icon-picker")) {
+      return html`
+        <ha-icon-picker
+          .hass=${this.hass}
+          .value=${value || ""}
+          .configValue=${options?.configValue}
+          .placeholder=${options?.placeholder}
+          class=${options?.className || ""}
+          title=${options?.title || ""}
+          @value-changed=${(e: CustomEvent) => {
+            onValueChanged(e.detail?.value ?? "");
+          }}
+        ></ha-icon-picker>
+      `;
+    }
+    return html`
+      <input
+        type="text"
+        class=${options?.className || "entity-icon-input"}
+        .value=${value || ""}
+        .configValue=${options?.configValue}
+        placeholder=${options?.placeholder || "mdi:lightbulb"}
+        title=${options?.title || "MDI icon (e.g. mdi:lightbulb)"}
+        @input=${(e: Event) => onValueChanged((e.target as HTMLInputElement).value)}
+      />
+    `;
   }
 
   private _getFilteredHassEntities(query: string, domainFilter?: string) {
@@ -1292,6 +1347,19 @@ export class HaLightCardEditor extends LitElement implements LovelaceCardEditor 
       background: rgba(0, 0, 0, 0.25) !important;
     }
 
+    ha-icon-picker {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      --mdc-theme-primary: #f59e0b;
+    }
+
+    .entity-row-top ha-icon-picker {
+      width: 150px;
+      min-width: 110px;
+      flex-shrink: 0;
+    }
+
     .entity-row-bottom {
       display: flex;
       align-items: center;
@@ -2133,15 +2201,15 @@ export class HaLightCardEditor extends LitElement implements LovelaceCardEditor 
                         placeholder="Preset Name"
                         title="Preset display name"
                       />
-                      <input
-                        type="text"
-                        class="entity-icon-input"
-                        .value=${preset.icon || ""}
-                        @input=${(e: Event) =>
-                          this._updatePresetField(idx, "icon", (e.target as HTMLInputElement).value)}
-                        placeholder="mdi:palette"
-                        title="MDI icon (e.g. mdi:weather-sunset)"
-                      />
+                      ${this._renderIconPicker(
+                        preset.icon,
+                        (val) => this._updatePresetField(idx, "icon", val),
+                        {
+                          placeholder: "mdi:palette",
+                          className: "entity-icon-input",
+                          title: "MDI icon (e.g. mdi:weather-sunset)"
+                        }
+                      )}
                       <div class="entity-item-actions">
                         <button
                           type="button"
@@ -2523,13 +2591,11 @@ export class HaLightCardEditor extends LitElement implements LovelaceCardEditor 
         <!-- Main Header Icon -->
         <div class="form-row">
           <label>Main Header Icon (Optional)</label>
-          <input
-            type="text"
-            .value=${this._config.icon || ""}
-            .configValue=${"icon"}
-            @input=${this._valueChanged}
-            placeholder="mdi:bed"
-          />
+          ${this._renderIconPicker(
+            this._config.icon,
+            (val) => this._updateConfigValue("icon", val),
+            { placeholder: "mdi:bed", configValue: "icon" }
+          )}
         </div>
 
         <!-- Section: Custom Button Icons -->
@@ -2538,58 +2604,48 @@ export class HaLightCardEditor extends LitElement implements LovelaceCardEditor 
         <div class="form-row-grid">
           <div class="form-row">
             <label>Adaptive Lighting Icon</label>
-            <input
-              type="text"
-              .value=${this._config.adaptive_lighting_icon || ""}
-              .configValue=${"adaptive_lighting_icon"}
-              @input=${this._valueChanged}
-              placeholder="mdi:weather-sunny"
-            />
+            ${this._renderIconPicker(
+              this._config.adaptive_lighting_icon,
+              (val) => this._updateConfigValue("adaptive_lighting_icon", val),
+              { placeholder: "mdi:weather-sunny", configValue: "adaptive_lighting_icon" }
+            )}
           </div>
           <div class="form-row">
             <label>Power Button Icon</label>
-            <input
-              type="text"
-              .value=${this._config.power_icon || ""}
-              .configValue=${"power_icon"}
-              @input=${this._valueChanged}
-              placeholder="mdi:power"
-            />
+            ${this._renderIconPicker(
+              this._config.power_icon,
+              (val) => this._updateConfigValue("power_icon", val),
+              { placeholder: "mdi:power", configValue: "power_icon" }
+            )}
           </div>
         </div>
 
         <div class="form-row-grid">
           <div class="form-row">
             <label>Brightness Button Icon</label>
-            <input
-              type="text"
-              .value=${this._config.brightness_icon || ""}
-              .configValue=${"brightness_icon"}
-              @input=${this._valueChanged}
-              placeholder="mdi:brightness-6"
-            />
+            ${this._renderIconPicker(
+              this._config.brightness_icon,
+              (val) => this._updateConfigValue("brightness_icon", val),
+              { placeholder: "mdi:brightness-6", configValue: "brightness_icon" }
+            )}
           </div>
           <div class="form-row">
             <label>Temperature Button Icon</label>
-            <input
-              type="text"
-              .value=${this._config.temperature_icon || this._config.temp_icon || ""}
-              .configValue=${"temperature_icon"}
-              @input=${this._valueChanged}
-              placeholder="mdi:thermometer"
-            />
+            ${this._renderIconPicker(
+              this._config.temperature_icon || this._config.temp_icon,
+              (val) => this._updateConfigValue("temperature_icon", val),
+              { placeholder: "mdi:thermometer", configValue: "temperature_icon" }
+            )}
           </div>
         </div>
 
         <div class="form-row">
           <label>Color Button Icon</label>
-          <input
-            type="text"
-            .value=${this._config.color_icon || ""}
-            .configValue=${"color_icon"}
-            @input=${this._valueChanged}
-            placeholder="mdi:palette"
-          />
+          ${this._renderIconPicker(
+            this._config.color_icon,
+            (val) => this._updateConfigValue("color_icon", val),
+            { placeholder: "mdi:palette", configValue: "color_icon" }
+          )}
         </div>
 
         <!-- Section: Settings -->
@@ -3051,15 +3107,15 @@ export class HaLightCardEditor extends LitElement implements LovelaceCardEditor 
                               placeholder=${fallbackName}
                               title="Hand-editable display label (leave blank for default)"
                             />
-                            <input
-                              type="text"
-                              class="entity-icon-input"
-                              .value=${customIcon ?? ""}
-                              @input=${(e: Event) =>
-                                this._updateEntityField(idx, "icon", (e.target as HTMLInputElement).value)}
-                              placeholder=${fallbackIcon}
-                              title="Optional MDI icon (e.g. mdi:lamp)"
-                            />
+                            ${this._renderIconPicker(
+                              customIcon,
+                              (val) => this._updateEntityField(idx, "icon", val),
+                              {
+                                placeholder: fallbackIcon,
+                                className: "entity-icon-input",
+                                title: "Optional MDI icon (e.g. mdi:lamp)"
+                              }
+                            )}
                             <div class="entity-item-actions">
                               <button
                                 type="button"
@@ -3234,12 +3290,11 @@ export class HaLightCardEditor extends LitElement implements LovelaceCardEditor 
             <div class="form-row-grid">
               <div class="form-row">
                 <label style="font-size: 12px;">Icon (Optional)</label>
-                <input
-                  type="text"
-                  .value=${this._newToggleIcon}
-                  @input=${(e: Event) => (this._newToggleIcon = (e.target as HTMLInputElement).value)}
-                  placeholder="mdi:lamp"
-                />
+                ${this._renderIconPicker(
+                  this._newToggleIcon,
+                  (val) => (this._newToggleIcon = val),
+                  { placeholder: "mdi:lamp" }
+                )}
               </div>
               <div class="form-row">
                 <label style="font-size: 12px;">Label / Tooltip (Optional)</label>
