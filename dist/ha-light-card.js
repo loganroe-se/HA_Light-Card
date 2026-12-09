@@ -22,7 +22,7 @@ let ce = class {
     return this.cssText;
   }
 };
-const ye = (e) => new ce(typeof e == "string" ? e : e + "", void 0, Nt), at = (e, ...t) => {
+const xe = (e) => new ce(typeof e == "string" ? e : e + "", void 0, Nt), at = (e, ...t) => {
   const i = e.length === 1 ? e[0] : t.reduce((s, n, r) => s + ((o) => {
     if (o._$cssResult$ === !0) return o.cssText;
     if (typeof o == "number") return o;
@@ -38,7 +38,7 @@ const ye = (e) => new ce(typeof e == "string" ? e : e + "", void 0, Nt), at = (e
 }, Jt = Ht ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((t) => {
   let i = "";
   for (const s of t.cssRules) i += s.cssText;
-  return ye(i);
+  return xe(i);
 })(e) : e;
 /**
  * @license
@@ -262,8 +262,8 @@ nt.elementStyles = [], nt.shadowRootOptions = { mode: "open" }, nt[ut("elementPr
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const Ut = globalThis, ee = (e) => e, It = Ut.trustedTypes, ie = It ? It.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, he = "$lit$", j = `lit$${Math.random().toFixed(9).slice(2)}$`, de = "?" + j, Pe = `<${de}>`, J = document, bt = () => J.createComment(""), _t = (e) => e === null || typeof e != "object" && typeof e != "function", Kt = Array.isArray, Te = (e) => Kt(e) || typeof e?.[Symbol.iterator] == "function", Dt = `[ 	
-\f\r]`, pt = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, se = /-->/g, ne = />/g, X = RegExp(`>|${Dt}(?:([^\\s"'>=/]+)(${Dt}*=${Dt}*(?:[^ 	
+const Ut = globalThis, ee = (e) => e, It = Ut.trustedTypes, ie = It ? It.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, he = "$lit$", j = `lit$${Math.random().toFixed(9).slice(2)}$`, de = "?" + j, Pe = `<${de}>`, J = document, _t = () => J.createComment(""), bt = (e) => e === null || typeof e != "object" && typeof e != "function", Kt = Array.isArray, Te = (e) => Kt(e) || typeof e?.[Symbol.iterator] == "function", Rt = `[ 	
+\f\r]`, pt = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, se = /-->/g, ne = />/g, X = RegExp(`>|${Rt}(?:([^\\s"'>=/]+)(${Rt}*=${Rt}*(?:[^ 	
 \f\r"'\`<>=]|("|')|))|$)`, "g"), oe = /'/g, re = /"/g, pe = /^(?:script|style|textarea|title)$/i, Ie = (e) => (t, ...i) => ({ _$litType$: e, strings: t, values: i }), c = Ie(1), ot = Symbol.for("lit-noChange"), C = Symbol.for("lit-nothing"), ae = /* @__PURE__ */ new WeakMap(), Z = J.createTreeWalker(J, 129);
 function ge(e, t) {
   if (!Kt(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
@@ -274,10 +274,10 @@ const Le = (e, t) => {
   let n, r = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = pt;
   for (let a = 0; a < i; a++) {
     const l = e[a];
-    let d, h, p = -1, b = 0;
-    for (; b < l.length && (o.lastIndex = b, h = o.exec(l), h !== null); ) b = o.lastIndex, o === pt ? h[1] === "!--" ? o = se : h[1] !== void 0 ? o = ne : h[2] !== void 0 ? (pe.test(h[2]) && (n = RegExp("</" + h[2], "g")), o = X) : h[3] !== void 0 && (o = X) : o === X ? h[0] === ">" ? (o = n ?? pt, p = -1) : h[1] === void 0 ? p = -2 : (p = o.lastIndex - h[2].length, d = h[1], o = h[3] === void 0 ? X : h[3] === '"' ? re : oe) : o === re || o === oe ? o = X : o === se || o === ne ? o = pt : (o = X, n = void 0);
+    let h, d, p = -1, _ = 0;
+    for (; _ < l.length && (o.lastIndex = _, d = o.exec(l), d !== null); ) _ = o.lastIndex, o === pt ? d[1] === "!--" ? o = se : d[1] !== void 0 ? o = ne : d[2] !== void 0 ? (pe.test(d[2]) && (n = RegExp("</" + d[2], "g")), o = X) : d[3] !== void 0 && (o = X) : o === X ? d[0] === ">" ? (o = n ?? pt, p = -1) : d[1] === void 0 ? p = -2 : (p = o.lastIndex - d[2].length, h = d[1], o = d[3] === void 0 ? X : d[3] === '"' ? re : oe) : o === re || o === oe ? o = X : o === se || o === ne ? o = pt : (o = X, n = void 0);
     const g = o === X && e[a + 1].startsWith("/>") ? " " : "";
-    r += o === pt ? l + Pe : p >= 0 ? (s.push(d), l.slice(0, p) + he + l.slice(p) + j + g) : l + j + (p === -2 ? a : g);
+    r += o === pt ? l + Pe : p >= 0 ? (s.push(h), l.slice(0, p) + he + l.slice(p) + j + g) : l + j + (p === -2 ? a : g);
   }
   return [ge(e, r + (e[i] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), s];
 };
@@ -286,23 +286,23 @@ class mt {
     let n;
     this.parts = [];
     let r = 0, o = 0;
-    const a = t.length - 1, l = this.parts, [d, h] = Le(t, i);
-    if (this.el = mt.createElement(d, s), Z.currentNode = this.el.content, i === 2 || i === 3) {
+    const a = t.length - 1, l = this.parts, [h, d] = Le(t, i);
+    if (this.el = mt.createElement(h, s), Z.currentNode = this.el.content, i === 2 || i === 3) {
       const p = this.el.content.firstChild;
       p.replaceWith(...p.childNodes);
     }
     for (; (n = Z.nextNode()) !== null && l.length < a; ) {
       if (n.nodeType === 1) {
         if (n.hasAttributes()) for (const p of n.getAttributeNames()) if (p.endsWith(he)) {
-          const b = h[o++], g = n.getAttribute(p).split(j), _ = /([.?@])?(.*)/.exec(b);
-          l.push({ type: 1, index: r, name: _[2], strings: g, ctor: _[1] === "." ? De : _[1] === "?" ? Oe : _[1] === "@" ? He : Rt }), n.removeAttribute(p);
+          const _ = d[o++], g = n.getAttribute(p).split(j), b = /([.?@])?(.*)/.exec(_);
+          l.push({ type: 1, index: r, name: b[2], strings: g, ctor: b[1] === "." ? Re : b[1] === "?" ? Oe : b[1] === "@" ? He : Dt }), n.removeAttribute(p);
         } else p.startsWith(j) && (l.push({ type: 6, index: r }), n.removeAttribute(p));
         if (pe.test(n.tagName)) {
-          const p = n.textContent.split(j), b = p.length - 1;
-          if (b > 0) {
+          const p = n.textContent.split(j), _ = p.length - 1;
+          if (_ > 0) {
             n.textContent = It ? It.emptyScript : "";
-            for (let g = 0; g < b; g++) n.append(p[g], bt()), Z.nextNode(), l.push({ type: 2, index: ++r });
-            n.append(p[b], bt());
+            for (let g = 0; g < _; g++) n.append(p[g], _t()), Z.nextNode(), l.push({ type: 2, index: ++r });
+            n.append(p[_], _t());
           }
         }
       } else if (n.nodeType === 8) if (n.data === de) l.push({ type: 2, index: r });
@@ -321,10 +321,10 @@ class mt {
 function rt(e, t, i = e, s) {
   if (t === ot) return t;
   let n = s !== void 0 ? i._$Co?.[s] : i._$Cl;
-  const r = _t(t) ? void 0 : t._$litDirective$;
+  const r = bt(t) ? void 0 : t._$litDirective$;
   return n?.constructor !== r && (n?._$AO?.(!1), r === void 0 ? n = void 0 : (n = new r(e), n._$AT(e, i, s)), s !== void 0 ? (i._$Co ??= [])[s] = n : i._$Cl = n), n !== void 0 && (t = rt(e, n._$AS(e, t.values), n, s)), t;
 }
-class Re {
+class De {
   constructor(t, i) {
     this._$AV = [], this._$AN = void 0, this._$AD = t, this._$AM = i;
   }
@@ -340,8 +340,8 @@ class Re {
     let r = Z.nextNode(), o = 0, a = 0, l = s[0];
     for (; l !== void 0; ) {
       if (o === l.index) {
-        let d;
-        l.type === 2 ? d = new xt(r, r.nextSibling, this, t) : l.type === 1 ? d = new l.ctor(r, l.name, l.strings, this, t) : l.type === 6 && (d = new Ne(r, this, t)), this._$AV.push(d), l = s[++a];
+        let h;
+        l.type === 2 ? h = new yt(r, r.nextSibling, this, t) : l.type === 1 ? h = new l.ctor(r, l.name, l.strings, this, t) : l.type === 6 && (h = new Ne(r, this, t)), this._$AV.push(h), l = s[++a];
       }
       o !== l?.index && (r = Z.nextNode(), o++);
     }
@@ -352,7 +352,7 @@ class Re {
     for (const s of this._$AV) s !== void 0 && (s.strings !== void 0 ? (s._$AI(t, s, i), i += s.strings.length - 2) : s._$AI(t[i])), i++;
   }
 }
-class xt {
+class yt {
   get _$AU() {
     return this._$AM?._$AU ?? this._$Cv;
   }
@@ -371,7 +371,7 @@ class xt {
     return this._$AB;
   }
   _$AI(t, i = this) {
-    t = rt(this, t, i), _t(t) ? t === C || t == null || t === "" ? (this._$AH !== C && this._$AR(), this._$AH = C) : t !== this._$AH && t !== ot && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : Te(t) ? this.k(t) : this._(t);
+    t = rt(this, t, i), bt(t) ? t === C || t == null || t === "" ? (this._$AH !== C && this._$AR(), this._$AH = C) : t !== this._$AH && t !== ot && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : Te(t) ? this.k(t) : this._(t);
   }
   O(t) {
     return this._$AA.parentNode.insertBefore(t, this._$AB);
@@ -380,13 +380,13 @@ class xt {
     this._$AH !== t && (this._$AR(), this._$AH = this.O(t));
   }
   _(t) {
-    this._$AH !== C && _t(this._$AH) ? this._$AA.nextSibling.data = t : this.T(J.createTextNode(t)), this._$AH = t;
+    this._$AH !== C && bt(this._$AH) ? this._$AA.nextSibling.data = t : this.T(J.createTextNode(t)), this._$AH = t;
   }
   $(t) {
     const { values: i, _$litType$: s } = t, n = typeof s == "number" ? this._$AC(t) : (s.el === void 0 && (s.el = mt.createElement(ge(s.h, s.h[0]), this.options)), s);
     if (this._$AH?._$AD === n) this._$AH.p(i);
     else {
-      const r = new Re(n, this), o = r.u(this.options);
+      const r = new De(n, this), o = r.u(this.options);
       r.p(i), this.T(o), this._$AH = r;
     }
   }
@@ -398,7 +398,7 @@ class xt {
     Kt(this._$AH) || (this._$AH = [], this._$AR());
     const i = this._$AH;
     let s, n = 0;
-    for (const r of t) n === i.length ? i.push(s = new xt(this.O(bt()), this.O(bt()), this, this.options)) : s = i[n], s._$AI(r), n++;
+    for (const r of t) n === i.length ? i.push(s = new yt(this.O(_t()), this.O(_t()), this, this.options)) : s = i[n], s._$AI(r), n++;
     n < i.length && (this._$AR(s && s._$AB.nextSibling, n), i.length = n);
   }
   _$AR(t = this._$AA.nextSibling, i) {
@@ -411,7 +411,7 @@ class xt {
     this._$AM === void 0 && (this._$Cv = t, this._$AP?.(t));
   }
 }
-class Rt {
+class Dt {
   get tagName() {
     return this.element.tagName;
   }
@@ -424,11 +424,11 @@ class Rt {
   _$AI(t, i = this, s, n) {
     const r = this.strings;
     let o = !1;
-    if (r === void 0) t = rt(this, t, i, 0), o = !_t(t) || t !== this._$AH && t !== ot, o && (this._$AH = t);
+    if (r === void 0) t = rt(this, t, i, 0), o = !bt(t) || t !== this._$AH && t !== ot, o && (this._$AH = t);
     else {
       const a = t;
-      let l, d;
-      for (t = r[0], l = 0; l < r.length - 1; l++) d = rt(this, a[s + l], i, l), d === ot && (d = this._$AH[l]), o ||= !_t(d) || d !== this._$AH[l], d === C ? t = C : t !== C && (t += (d ?? "") + r[l + 1]), this._$AH[l] = d;
+      let l, h;
+      for (t = r[0], l = 0; l < r.length - 1; l++) h = rt(this, a[s + l], i, l), h === ot && (h = this._$AH[l]), o ||= !bt(h) || h !== this._$AH[l], h === C ? t = C : t !== C && (t += (h ?? "") + r[l + 1]), this._$AH[l] = h;
     }
     o && !n && this.j(t);
   }
@@ -436,7 +436,7 @@ class Rt {
     t === C ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, t ?? "");
   }
 }
-class De extends Rt {
+class Re extends Dt {
   constructor() {
     super(...arguments), this.type = 3;
   }
@@ -444,7 +444,7 @@ class De extends Rt {
     this.element[this.name] = t === C ? void 0 : t;
   }
 }
-class Oe extends Rt {
+class Oe extends Dt {
   constructor() {
     super(...arguments), this.type = 4;
   }
@@ -452,7 +452,7 @@ class Oe extends Rt {
     this.element.toggleAttribute(this.name, !!t && t !== C);
   }
 }
-class He extends Rt {
+class He extends Dt {
   constructor(t, i, s, n, r) {
     super(t, i, s, n, r), this.type = 5;
   }
@@ -477,13 +477,13 @@ class Ne {
   }
 }
 const ze = Ut.litHtmlPolyfillSupport;
-ze?.(mt, xt), (Ut.litHtmlVersions ??= []).push("3.3.3");
+ze?.(mt, yt), (Ut.litHtmlVersions ??= []).push("3.3.3");
 const Ue = (e, t, i) => {
   const s = i?.renderBefore ?? t;
   let n = s._$litPart$;
   if (n === void 0) {
     const r = i?.renderBefore ?? null;
-    s._$litPart$ = n = new xt(t.insertBefore(bt(), r), r, void 0, i ?? {});
+    s._$litPart$ = n = new yt(t.insertBefore(_t(), r), r, void 0, i ?? {});
   }
   return n._$AI(e), n;
 };
@@ -493,7 +493,7 @@ const Ue = (e, t, i) => {
  * SPDX-License-Identifier: BSD-3-Clause
  */
 const Ft = globalThis;
-class D extends nt {
+class R extends nt {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -515,9 +515,9 @@ class D extends nt {
     return ot;
   }
 }
-D._$litElement$ = !0, D.finalized = !0, Ft.litElementHydrateSupport?.({ LitElement: D });
+R._$litElement$ = !0, R.finalized = !0, Ft.litElementHydrateSupport?.({ LitElement: R });
 const Ke = Ft.litElementPolyfillSupport;
-Ke?.({ LitElement: D });
+Ke?.({ LitElement: R });
 (Ft.litElementVersions ??= []).push("4.2.2");
 /**
  * @license
@@ -577,7 +577,7 @@ const A = (e, t, i, s) => {
     detail: i
   });
   return e.dispatchEvent(n), n;
-}, ue = [1, 25, 50, 75, 100], fe = [2200, 2700, 3500, 4500, 6500], be = [
+}, ue = [1, 25, 50, 75, 100], fe = [2200, 2700, 3500, 4500, 6500], _e = [
   "#FF3B30",
   "#FF9500",
   "#FFCC00",
@@ -616,11 +616,11 @@ const A = (e, t, i, s) => {
     icon_color: "rgb(255, 137, 14)"
   }
 ];
-function R(e) {
+function D(e) {
   return e ? Array.isArray(e) ? e.filter((t) => typeof t == "string" && t.trim().length > 0).map((t) => t.trim()) : typeof e == "string" && e.trim().length > 0 ? [e.trim()] : [] : [];
 }
 function Vt(e, t) {
-  const i = R(e), s = [], n = /* @__PURE__ */ new Set();
+  const i = D(e), s = [], n = /* @__PURE__ */ new Set();
   for (const r of i) {
     const a = t?.[r]?.attributes?.entity_id;
     if (Array.isArray(a) && a.length > 0)
@@ -654,55 +654,55 @@ function We(e) {
       return "cover";
   }
 }
-function _e(e, t = 2e3, i = 6500) {
+function be(e, t = 2e3, i = 6500) {
   const s = e?.min_color_temp_kelvin || (e?.max_mireds ? Math.round(1e6 / e.max_mireds) : t), n = e?.max_color_temp_kelvin || (e?.min_mireds ? Math.round(1e6 / e.min_mireds) : i);
   return { minKelvin: s, maxKelvin: n };
 }
-function qe(e, t) {
+function Ge(e, t) {
   if (!t || !e)
     return { minKelvin: 2e3, maxKelvin: 6500 };
-  const i = R(e.entity), s = Array.isArray(e.entities) ? e.entities.map((d) => typeof d == "string" ? d : d?.entity).filter((d) => typeof d == "string" && d.trim().length > 0) : [], n = Vt(e.entity, t), r = Array.from(/* @__PURE__ */ new Set([...i, ...s, ...n])), a = r.find((d) => {
-    const h = t[d], p = h?.attributes;
-    return h?.state === "on" && p && (p.min_color_temp_kelvin || p.max_color_temp_kelvin || p.min_mireds || p.max_mireds);
-  }) || r.find((d) => {
-    const h = t[d]?.attributes;
-    return h && (h.min_color_temp_kelvin || h.max_color_temp_kelvin || h.min_mireds || h.max_mireds);
+  const i = D(e.entity), s = Array.isArray(e.entities) ? e.entities.map((h) => typeof h == "string" ? h : h?.entity).filter((h) => typeof h == "string" && h.trim().length > 0) : [], n = Vt(e.entity, t), r = Array.from(/* @__PURE__ */ new Set([...i, ...s, ...n])), a = r.find((h) => {
+    const d = t[h], p = d?.attributes;
+    return d?.state === "on" && p && (p.min_color_temp_kelvin || p.max_color_temp_kelvin || p.min_mireds || p.max_mireds);
+  }) || r.find((h) => {
+    const d = t[h]?.attributes;
+    return d && (d.min_color_temp_kelvin || d.max_color_temp_kelvin || d.min_mireds || d.max_mireds);
   }) || i[0], l = a ? t[a]?.attributes : void 0;
-  return _e(l);
+  return be(l);
 }
-function Ge(e) {
+function qe(e) {
   return e == null ? 0 : Math.round(e / 255 * 100);
 }
 function Ot(e, t, i) {
   const s = Math.max(0, Math.min(100, t)) / 100, n = Math.max(0, Math.min(100, i)) / 100, r = n * s, o = r * (1 - Math.abs(e / 60 % 2 - 1)), a = n - r;
-  let l = 0, d = 0, h = 0;
-  return e >= 0 && e < 60 ? (l = r, d = o, h = 0) : e >= 60 && e < 120 ? (l = o, d = r, h = 0) : e >= 120 && e < 180 ? (l = 0, d = r, h = o) : e >= 180 && e < 240 ? (l = 0, d = o, h = r) : e >= 240 && e < 300 ? (l = o, d = 0, h = r) : (l = r, d = 0, h = o), {
+  let l = 0, h = 0, d = 0;
+  return e >= 0 && e < 60 ? (l = r, h = o, d = 0) : e >= 60 && e < 120 ? (l = o, h = r, d = 0) : e >= 120 && e < 180 ? (l = 0, h = r, d = o) : e >= 180 && e < 240 ? (l = 0, h = o, d = r) : e >= 240 && e < 300 ? (l = o, h = 0, d = r) : (l = r, h = 0, d = o), {
     r: Math.round((l + a) * 255),
-    g: Math.round((d + a) * 255),
-    b: Math.round((h + a) * 255)
+    g: Math.round((h + a) * 255),
+    b: Math.round((d + a) * 255)
   };
 }
 function le(e, t, i) {
   const s = e / 255, n = t / 255, r = i / 255, o = Math.max(s, n, r), a = Math.min(s, n, r), l = o - a;
-  let d = 0;
-  const h = o === 0 ? 0 : l / o, p = o;
+  let h = 0;
+  const d = o === 0 ? 0 : l / o, p = o;
   if (o !== a) {
     switch (o) {
       case s:
-        d = (n - r) / l + (n < r ? 6 : 0);
+        h = (n - r) / l + (n < r ? 6 : 0);
         break;
       case n:
-        d = (r - s) / l + 2;
+        h = (r - s) / l + 2;
         break;
       case r:
-        d = (s - n) / l + 4;
+        h = (s - n) / l + 4;
         break;
     }
-    d *= 60;
+    h *= 60;
   }
   return {
-    h: Math.round(d),
-    s: Math.round(h * 100),
+    h: Math.round(h),
+    s: Math.round(d * 100),
     v: Math.round(p * 100)
   };
 }
@@ -723,13 +723,13 @@ const gt = [
 function Mt(e, t = 2e3, i = 6500) {
   const s = Math.min(t, i), n = Math.max(t, i), r = Math.max(0, Math.min(1, n === s ? 0.5 : (e - s) / (n - s)));
   for (let a = 0; a < gt.length - 1; a++) {
-    const l = gt[a], d = gt[a + 1];
-    if (r >= l.ratio && r <= d.ratio) {
-      const h = (r - l.ratio) / (d.ratio - l.ratio);
+    const l = gt[a], h = gt[a + 1];
+    if (r >= l.ratio && r <= h.ratio) {
+      const d = (r - l.ratio) / (h.ratio - l.ratio);
       return {
-        r: Math.round(l.r + h * (d.r - l.r)),
-        g: Math.round(l.g + h * (d.g - l.g)),
-        b: Math.round(l.b + h * (d.b - l.b))
+        r: Math.round(l.r + d * (h.r - l.r)),
+        g: Math.round(l.g + d * (h.g - l.g)),
+        b: Math.round(l.b + d * (h.b - l.b))
       };
     }
   }
@@ -820,7 +820,7 @@ function Ye(e, t, i, s, n, r, o = "rgb") {
   }
   return "";
 }
-const S = {
+const E = {
   bed: "M19 7h-8v7H3V5H1v15h2v-3h18v3h2v-9a4 4 0 0 0-4-4m-2 5h-4V9h4zM7 7a3 3 0 0 0-3 3v2h6v-2a3 3 0 0 0-3-3",
   lightbulb: "M12,2A7,7 0 0,0 5,9C5,11.38 6.19,13.47 8,14.74V17A1,1 0 0,0 9,18H15A1,1 0 0,0 16,17V14.74C17.81,13.47 19,11.38 19,9A7,7 0 0,0 12,2M9,21A1,1 0 0,0 10,22H14A1,1 0 0,0 15,21V20H9V21Z",
   power: "M16.56,5.44L15.11,6.89C16.84,8.63 17.63,11.09 17.26,13.62C16.73,17.24 13.72,20.08 10.09,20.44C6.07,20.84 2.6,17.65 2.5,13.62C2.42,10.61 4.09,7.94 6.72,6.72L5.89,5.89C2.78,7.37 0.77,10.72 1,14.5C1.34,19.34 5.22,23.23 10.06,23.57C15.65,23.96 20.35,19.78 20.5,14.22C20.6,10.59 18.91,7.24 16.56,5.44M11,1V12H13V1H11Z",
@@ -841,10 +841,10 @@ function jt(e, t = 24) {
     </svg>
   `;
 }
-function me(e, t = S.palette) {
+function me(e, t = E.palette) {
   if (!e) return t;
   const i = e.toLowerCase();
-  return i.includes("pencil") || i.includes("edit") ? S.pencil : i.includes("bed") ? S.bed : i.includes("bulb") || i.includes("light") ? S.lightbulb : i.includes("sun") || i.includes("day") || i.includes("adaptive") ? S.sun : i.includes("sunset") || i.includes("dusk") || i.includes("relax") ? S.sunset : i.includes("night") || i.includes("moon") ? S.night : i.includes("book") || i.includes("read") ? S.book : i.includes("flash") || i.includes("energy") || i.includes("bolt") ? S.flash : i.includes("temp") || i.includes("thermometer") ? S.thermometer : i.includes("palette") || i.includes("color") ? S.palette : i.includes("power") ? S.power : i.includes("bright") ? S.brightness : t;
+  return i.includes("pencil") || i.includes("edit") ? E.pencil : i.includes("bed") ? E.bed : i.includes("bulb") || i.includes("light") ? E.lightbulb : i.includes("sun") || i.includes("day") || i.includes("adaptive") ? E.sun : i.includes("sunset") || i.includes("dusk") || i.includes("relax") ? E.sunset : i.includes("night") || i.includes("moon") ? E.night : i.includes("book") || i.includes("read") ? E.book : i.includes("flash") || i.includes("energy") || i.includes("bolt") ? E.flash : i.includes("temp") || i.includes("thermometer") ? E.thermometer : i.includes("palette") || i.includes("color") ? E.palette : i.includes("power") ? E.power : i.includes("bright") ? E.brightness : t;
 }
 function V(e, t, i = 22) {
   if (e && customElements.get("ha-icon"))
@@ -862,7 +862,7 @@ var Xe = Object.defineProperty, Ze = Object.getOwnPropertyDescriptor, tt = (e, t
     (o = e[r]) && (n = (s ? o(t, i, n) : o(n)) || n);
   return s && n && Xe(t, i, n), n;
 };
-let N = class extends D {
+let N = class extends R {
   constructor() {
     super(...arguments), this.active = !1, this.variant = "mode", this.customColor = "", this.customBg = "", this.customBorder = "", this.customShadow = "";
   }
@@ -990,7 +990,7 @@ var Je = Object.defineProperty, Qe = Object.getOwnPropertyDescriptor, I = (e, t,
     (o = e[r]) && (n = (s ? o(t, i, n) : o(n)) || n);
   return s && n && Je(t, i, n), n;
 };
-let M = class extends D {
+let M = class extends R {
   constructor() {
     super(...arguments), this.mode = "brightness", this.brightnessPct = 60, this.minBrightness = 0, this.maxBrightness = 100, this.kelvin = 2700, this.minKelvin = 2e3, this.maxKelvin = 6500, this.hue = 30, this.isOn = !0, this.fillColor = "#f8a555", this._isDragging = !1, this._dragRatio = null, this._onWindowMoveBound = this._onWindowPointerMove.bind(this), this._onWindowUpBound = this._onWindowPointerUp.bind(this);
   }
@@ -1163,12 +1163,12 @@ I([
 M = I([
   lt("ha-light-slider")
 ], M);
-var ti = Object.defineProperty, ei = Object.getOwnPropertyDescriptor, yt = (e, t, i, s) => {
+var ti = Object.defineProperty, ei = Object.getOwnPropertyDescriptor, xt = (e, t, i, s) => {
   for (var n = s > 1 ? void 0 : s ? ei(t, i) : t, r = e.length - 1, o; r >= 0; r--)
     (o = e[r]) && (n = (s ? o(t, i, n) : o(n)) || n);
   return s && n && ti(t, i, n), n;
 };
-let Q = class extends D {
+let Q = class extends R {
   constructor() {
     super(...arguments), this.name = "", this.icon = "", this.color = "#f5b72e", this.active = !1;
   }
@@ -1235,19 +1235,19 @@ Q.styles = at`
       flex-shrink: 0;
     }
   `;
-yt([
+xt([
   v({ type: String })
 ], Q.prototype, "name", 2);
-yt([
+xt([
   v({ type: String })
 ], Q.prototype, "icon", 2);
-yt([
+xt([
   v({ type: String })
 ], Q.prototype, "color", 2);
-yt([
+xt([
   v({ type: Boolean, reflect: !0 })
 ], Q.prototype, "active", 2);
-Q = yt([
+Q = xt([
   lt("ha-light-preset-pill")
 ], Q);
 var ii = Object.defineProperty, si = Object.getOwnPropertyDescriptor, ct = (e, t, i, s) => {
@@ -1255,7 +1255,7 @@ var ii = Object.defineProperty, si = Object.getOwnPropertyDescriptor, ct = (e, t
     (o = e[r]) && (n = (s ? o(t, i, n) : o(n)) || n);
   return s && n && ii(t, i, n), n;
 };
-let W = class extends D {
+let W = class extends R {
   constructor() {
     super(...arguments), this.variant = "brightness", this.label = "", this.color = "", this.brightnessValue = 0, this.active = !1;
   }
@@ -1402,12 +1402,12 @@ ct([
 W = ct([
   lt("ha-light-subpreset-bubble")
 ], W);
-var ni = Object.defineProperty, oi = Object.getOwnPropertyDescriptor, $ = (e, t, i, s) => {
+var ni = Object.defineProperty, oi = Object.getOwnPropertyDescriptor, S = (e, t, i, s) => {
   for (var n = s > 1 ? void 0 : s ? oi(t, i) : t, r = e.length - 1, o; r >= 0; r--)
     (o = e[r]) && (n = (s ? o(t, i, n) : o(n)) || n);
   return s && n && ni(t, i, n), n;
 };
-let y = class extends D {
+let w = class extends R {
   constructor() {
     super(...arguments), this._hasCustomMinKelvin = !1, this._hasCustomMaxKelvin = !1, this._mode = "brightness", this._isDragging = !1, this._liveBrightness = null, this._liveKelvin = null, this._liveHue = null, this._liveRgb = null, this._liveIsOn = null, this._localAdaptiveState = !1, this._isEditingSubtitle = !1, this._editBrightness = "", this._editKelvin = "", this._editR = "", this._editG = "", this._editB = "", this._editHex = "", this._lastColorFieldEdited = "rgb", this._selectedEntities = [], this._isDragSelecting = !1, this._selectionBox = null, this._imageLightRegions = {}, this._clickTimer = null, this._lastClickedEntity = null, this._blurTimer = null, this._prevAvailableIdsKey = "", this._lastImageAnalysisKey = "", this._dragStartPos = null, this._dragContainerRect = null, this._holdTimer = null, this._hasDragExceededThreshold = !1, this._suppressClickUntil = 0, this._dragInitialSelection = [], this._onWindowPointerMoveBound = (e) => this._onSelectionPointerMove(e), this._onWindowPointerUpBound = (e) => this._onSelectionPointerUp(e), this._optimisticTimer = null;
   }
@@ -1446,16 +1446,16 @@ let y = class extends D {
   willUpdate(e) {
     if (super.willUpdate(e), !this._config) return;
     if (!!(this._config.show_light_selection || this._config.enable_light_selection)) {
-      const l = this._getAvailableEntities().map((h) => h.entity), d = l.join(",");
-      if (d !== this._prevAvailableIdsKey)
-        this._prevAvailableIdsKey = d, this._selectedEntities = [...l];
+      const l = this._getAvailableEntities().map((d) => d.entity), h = l.join(",");
+      if (h !== this._prevAvailableIdsKey)
+        this._prevAvailableIdsKey = h, this._selectedEntities = [...l];
       else if (this._selectedEntities.length === 0)
         this._selectedEntities = [...l];
       else {
-        const h = this._selectedEntities.filter(
+        const d = this._selectedEntities.filter(
           (p) => l.includes(p)
         );
-        h.length === 0 && l.length > 0 ? this._selectedEntities = [...l] : h.length !== this._selectedEntities.length && (this._selectedEntities = h);
+        d.length === 0 && l.length > 0 ? this._selectedEntities = [...l] : d.length !== this._selectedEntities.length && (this._selectedEntities = d);
       }
     }
     const i = this._getLightData();
@@ -1494,36 +1494,36 @@ let y = class extends D {
     const s = this._getLightSelectionImage() || e.src, n = this._getImageCanvasHeight(), r = n ? this._getImageObjectFit() : "cover", o = t || `${s}|${n || ""}|${r}|${i.map((a) => `${a.entity}:${a.x ?? ""},${a.y ?? ""}`).join(";")}`;
     this._lastImageAnalysisKey = o;
     try {
-      const a = document.createElement("canvas"), l = e.clientWidth || e.naturalWidth, d = e.clientHeight || e.naturalHeight, h = 200, p = Math.max(40, Math.min(400, Math.round(h * (d / Math.max(1, l)))));
-      a.width = h, a.height = p;
-      const b = a.getContext("2d", { willReadFrequently: !0 });
-      if (!b) return;
-      b.fillStyle = "#18181b", b.fillRect(0, 0, h, p);
-      let g = 0, _ = 0, k = h, m = p;
+      const a = document.createElement("canvas"), l = e.clientWidth || e.naturalWidth, h = e.clientHeight || e.naturalHeight, d = 200, p = Math.max(40, Math.min(400, Math.round(d * (h / Math.max(1, l)))));
+      a.width = d, a.height = p;
+      const _ = a.getContext("2d", { willReadFrequently: !0 });
+      if (!_) return;
+      _.fillStyle = "#18181b", _.fillRect(0, 0, d, p);
+      let g = 0, b = 0, k = d, m = p;
       if (n && r === "contain") {
-        const x = Math.min(h / e.naturalWidth, p / e.naturalHeight);
-        k = e.naturalWidth * x, m = e.naturalHeight * x, g = (h - k) / 2, _ = (p - m) / 2;
+        const x = Math.min(d / e.naturalWidth, p / e.naturalHeight);
+        k = e.naturalWidth * x, m = e.naturalHeight * x, g = (d - k) / 2, b = (p - m) / 2;
       } else if (n && r === "cover") {
-        const x = Math.max(h / e.naturalWidth, p / e.naturalHeight);
-        k = e.naturalWidth * x, m = e.naturalHeight * x, g = (h - k) / 2, _ = (p - m) / 2;
+        const x = Math.max(d / e.naturalWidth, p / e.naturalHeight);
+        k = e.naturalWidth * x, m = e.naturalHeight * x, g = (d - k) / 2, b = (p - m) / 2;
       }
-      b.drawImage(e, g, _, k, m);
-      const B = b.getImageData(0, 0, h, p).data, P = (x, L, q, et) => {
-        const z = Math.max(0, Math.floor(x)), it = Math.max(0, Math.floor(L)), U = Math.min(h - 1, Math.ceil(q)), G = Math.min(p - 1, Math.ceil(et));
+      _.drawImage(e, g, b, k, m);
+      const B = _.getImageData(0, 0, d, p).data, P = (x, L, G, et) => {
+        const z = Math.max(0, Math.floor(x)), it = Math.max(0, Math.floor(L)), U = Math.min(d - 1, Math.ceil(G)), q = Math.min(p - 1, Math.ceil(et));
         let Y = 0, st = 0;
-        for (let ht = it; ht <= G; ht++)
+        for (let ht = it; ht <= q; ht++)
           for (let K = z; K <= U; K++) {
-            const F = (ht * h + K) * 4, wt = B[F], $t = B[F + 1], St = B[F + 2], O = B[F + 3] / 255, Et = wt * O + 24 * (1 - O), kt = $t * O + 24 * (1 - O), At = St * O + 24 * (1 - O);
+            const F = (ht * d + K) * 4, wt = B[F], $t = B[F + 1], St = B[F + 2], O = B[F + 3] / 255, Et = wt * O + 24 * (1 - O), kt = $t * O + 24 * (1 - O), At = St * O + 24 * (1 - O);
             Y += 0.299 * Et + 0.587 * kt + 0.114 * At, st++;
           }
         return st > 0 ? Y / st : 0;
       }, T = {};
       i.forEach((x, L) => {
-        const q = x.x !== void 0 ? x.x : i.length > 1 ? Math.round(100 / (i.length + 1) * (L + 1)) : 50, et = x.y !== void 0 ? x.y : 50, z = q / 100 * h, it = et / 100 * p, U = h * 0.1, G = p * 0.12, Y = P(
+        const G = x.x !== void 0 ? x.x : i.length > 1 ? Math.round(100 / (i.length + 1) * (L + 1)) : 50, et = x.y !== void 0 ? x.y : 50, z = G / 100 * d, it = et / 100 * p, U = d * 0.1, q = p * 0.12, Y = P(
           z - U,
-          it - G * 0.4,
+          it - q * 0.4,
           z + U,
-          it + G * 1.3
+          it + q * 1.3
         );
         T[x.entity] = Y > 140;
       }), this._imageLightRegions = T;
@@ -1561,7 +1561,7 @@ let y = class extends D {
     if (this._config?.adaptive_lighting_entity)
       return this._config.adaptive_lighting_entity;
     if (this.hass && this._config?.entity) {
-      const e = R(this._config.entity);
+      const e = D(this._config.entity);
       for (const t of e) {
         const i = t.replace(/^[^.]+\./, ""), s = [
           `switch.adaptive_lighting_${i}`,
@@ -1593,14 +1593,14 @@ let y = class extends D {
           y: void 0
         };
       } else {
-        const s = this.hass?.states[i.entity], n = i.name || s?.attributes?.friendly_name || i.entity.replace(/^[^.]+\./, "").replace(/_/g, " "), r = i.icon || s?.attributes?.icon, o = i.x !== void 0 ? i.x : i.x_position !== void 0 ? i.x_position : i.left, a = i.y !== void 0 ? i.y : i.y_position !== void 0 ? i.y_position : i.top, l = typeof o == "number" ? o : typeof o == "string" && o.trim() !== "" ? parseFloat(o) : void 0, d = typeof a == "number" ? a : typeof a == "string" && a.trim() !== "" ? parseFloat(a) : void 0;
+        const s = this.hass?.states[i.entity], n = i.name || s?.attributes?.friendly_name || i.entity.replace(/^[^.]+\./, "").replace(/_/g, " "), r = i.icon || s?.attributes?.icon, o = i.x !== void 0 ? i.x : i.x_position !== void 0 ? i.x_position : i.left, a = i.y !== void 0 ? i.y : i.y_position !== void 0 ? i.y_position : i.top, l = typeof o == "number" ? o : typeof o == "string" && o.trim() !== "" ? parseFloat(o) : void 0, h = typeof a == "number" ? a : typeof a == "string" && a.trim() !== "" ? parseFloat(a) : void 0;
         return {
           entity: i.entity,
           name: n,
           icon: r,
           showLabel: i.show_label ?? i.showLabel,
           x: l !== void 0 && !isNaN(l) ? Math.max(0, Math.min(100, l)) : void 0,
-          y: d !== void 0 && !isNaN(d) ? Math.max(0, Math.min(100, d)) : void 0
+          y: h !== void 0 && !isNaN(h) ? Math.max(0, Math.min(100, h)) : void 0
         };
       }
     }) : Vt(this._config.entity, this.hass?.states).map((i) => {
@@ -1618,8 +1618,26 @@ let y = class extends D {
   _getLightSelectionImage() {
     return this._config?.light_selection_image || this._config?.light_image || this._config?.image || this._config?.floorplan_image;
   }
+  _getGroupEntity() {
+    const e = this._config?.group_entity || this._config?.zigbee_group;
+    return typeof e == "string" && e.trim().length > 0 ? e.trim() : void 0;
+  }
+  _areAllSelectionLightsSelected() {
+    const e = this._getAvailableEntities();
+    if (e.length === 0 || this._selectedEntities.length === 0) return !0;
+    const t = new Set(this._selectedEntities);
+    return e.every((i) => t.has(i.entity));
+  }
   _getTargetEntityIds() {
-    return !!(this._config?.show_light_selection || this._config?.enable_light_selection) && this._selectedEntities.length > 0 ? this._selectedEntities : R(this._config?.entity);
+    const e = !!(this._config?.show_light_selection || this._config?.enable_light_selection), t = this._getGroupEntity();
+    if (e) {
+      if (t && this._areAllSelectionLightsSelected())
+        return [t];
+      if (this._selectedEntities.length > 0)
+        return this._selectedEntities;
+    } else if (t)
+      return [t];
+    return D(this._config?.entity);
   }
   _getTargetEntityId() {
     const e = this._getTargetEntityIds();
@@ -1653,8 +1671,8 @@ let y = class extends D {
       e.preventDefault();
       const n = this.shadowRoot?.querySelector(".light-selection-section");
       if (!n) return;
-      const r = this._dragContainerRect || n.getBoundingClientRect(), o = Math.max(0, Math.min(r.width, this._dragStartPos.x - r.left)), a = Math.max(0, Math.min(r.height, this._dragStartPos.y - r.top)), l = Math.max(0, Math.min(r.width, e.clientX - r.left)), d = Math.max(0, Math.min(r.height, e.clientY - r.top)), h = Math.min(o, l), p = Math.min(a, d), b = Math.abs(l - o), g = Math.abs(d - a);
-      this._selectionBox = { x: h, y: p, width: b, height: g }, this._updateDragSelection(e.clientX, e.clientY, e.shiftKey);
+      const r = this._dragContainerRect || n.getBoundingClientRect(), o = Math.max(0, Math.min(r.width, this._dragStartPos.x - r.left)), a = Math.max(0, Math.min(r.height, this._dragStartPos.y - r.top)), l = Math.max(0, Math.min(r.width, e.clientX - r.left)), h = Math.max(0, Math.min(r.height, e.clientY - r.top)), d = Math.min(o, l), p = Math.min(a, h), _ = Math.abs(l - o), g = Math.abs(h - a);
+      this._selectionBox = { x: d, y: p, width: _, height: g }, this._updateDragSelection(e.clientX, e.clientY, e.shiftKey);
     }
   }
   _updateDragSelection(e, t, i) {
@@ -1662,16 +1680,16 @@ let y = class extends D {
     if (!s) return;
     const n = s.querySelectorAll(".light-item");
     if (!n || n.length === 0) return;
-    const r = this._dragStartPos ? this._dragStartPos.x : e, o = this._dragStartPos ? this._dragStartPos.y : t, a = Math.min(r, e), l = Math.min(o, t), d = Math.max(r, e), h = Math.max(o, t), p = [];
-    if (n.forEach((b) => {
-      const g = b.getAttribute("data-entity");
+    const r = this._dragStartPos ? this._dragStartPos.x : e, o = this._dragStartPos ? this._dragStartPos.y : t, a = Math.min(r, e), l = Math.min(o, t), h = Math.max(r, e), d = Math.max(o, t), p = [];
+    if (n.forEach((_) => {
+      const g = _.getAttribute("data-entity");
       if (!g) return;
-      const _ = b.getBoundingClientRect(), k = e >= _.left && e <= _.right && t >= _.top && t <= _.bottom || r >= _.left && r <= _.right && o >= _.top && o <= _.bottom;
-      (!(d < _.left || a > _.right || h < _.top || l > _.bottom) || k) && p.push(g);
+      const b = _.getBoundingClientRect(), k = e >= b.left && e <= b.right && t >= b.top && t <= b.bottom || r >= b.left && r <= b.right && o >= b.top && o <= b.bottom;
+      (!(h < b.left || a > b.right || d < b.top || l > b.bottom) || k) && p.push(g);
     }), p.length > 0)
       if (i && this._dragInitialSelection.length > 0) {
-        const b = /* @__PURE__ */ new Set([...this._dragInitialSelection, ...p]);
-        this._selectedEntities = Array.from(b);
+        const _ = /* @__PURE__ */ new Set([...this._dragInitialSelection, ...p]);
+        this._selectedEntities = Array.from(_);
       } else
         this._selectedEntities = p;
   }
@@ -1696,27 +1714,27 @@ let y = class extends D {
     this._selectedEntities.length === 1 && this._selectedEntities[0] === e && t.length > 1 ? this._selectedEntities = [...t] : this._selectedEntities = [e];
   }
   _getLightData() {
-    const e = !!(this._config?.show_light_selection || this._config?.enable_light_selection), t = R(this._config?.entity), i = e && this._selectedEntities.length > 0 ? this._selectedEntities : t;
+    const e = !!(this._config?.show_light_selection || this._config?.enable_light_selection), t = D(this._config?.entity), i = e && this._selectedEntities.length > 0 ? this._selectedEntities : t;
     let s = t[0] || "";
-    e && this._selectedEntities.length === 1 ? s = this._selectedEntities[0] : i.length > 0 && this.hass && (s = i.find((q) => this.hass?.states[q]?.state === "on") || i[0]);
+    e && this._selectedEntities.length === 1 ? s = this._selectedEntities[0] : i.length > 0 && this.hass && (s = i.find((G) => this.hass?.states[G]?.state === "on") || i[0]);
     const n = s ? this.hass?.states[s] : void 0;
     let r = n?.state === "on";
     i.length > 0 && this.hass && (r = i.some(
       (L) => this.hass?.states[L]?.state === "on"
     ));
-    const o = n?.attributes || {}, a = o.brightness !== void 0 ? o.brightness : r ? 255 : 0, l = Ge(a), { minKelvin: d, maxKelvin: h } = _e(
+    const o = n?.attributes || {}, a = o.brightness !== void 0 ? o.brightness : r ? 255 : 0, l = qe(a), { minKelvin: h, maxKelvin: d } = be(
       o,
       this._config?.min_kelvin || 2e3,
       this._config?.max_kelvin || 6500
-    ), p = this._hasCustomMinKelvin && this._config?.min_kelvin !== void 0 ? Number(this._config.min_kelvin) : d, b = this._hasCustomMaxKelvin && this._config?.max_kelvin !== void 0 ? Number(this._config.max_kelvin) : h, g = Math.min(p, b), _ = Math.max(p, b);
+    ), p = this._hasCustomMinKelvin && this._config?.min_kelvin !== void 0 ? Number(this._config.min_kelvin) : h, _ = this._hasCustomMaxKelvin && this._config?.max_kelvin !== void 0 ? Number(this._config.max_kelvin) : d, g = Math.min(p, _), b = Math.max(p, _);
     let k = o.color_temp_kelvin;
-    !k && o.color_temp && (k = Math.round(1e6 / o.color_temp)), k || (k = 2700), k = Math.max(g, Math.min(_, k));
+    !k && o.color_temp && (k = Math.round(1e6 / o.color_temp)), k || (k = 2700), k = Math.max(g, Math.min(b, k));
     let m = { r: 255, g: 160, b: 64 }, B = 30;
     o.rgb_color && Array.isArray(o.rgb_color) && o.rgb_color.length >= 3 ? (m = {
       r: Math.round(Number(o.rgb_color[0])),
       g: Math.round(Number(o.rgb_color[1])),
       b: Math.round(Number(o.rgb_color[2]))
-    }, B = le(m.r, m.g, m.b).h) : o.hs_color && Array.isArray(o.hs_color) ? (B = o.hs_color[0], m = Ot(B, o.hs_color[1] || 100, 100)) : (m = Mt(k, g, _), B = le(m.r, m.g, m.b).h);
+    }, B = le(m.r, m.g, m.b).h) : o.hs_color && Array.isArray(o.hs_color) ? (B = o.hs_color[0], m = Ot(B, o.hs_color[1] || 100, 100)) : (m = Mt(k, g, b), B = le(m.r, m.g, m.b).h);
     const P = o.supported_color_modes || [], T = P.includes("color_temp") || o.color_temp_kelvin !== void 0 || o.color_temp !== void 0 || P.length === 0, x = P.includes("hs") || P.includes("rgb") || P.includes("rgbw") || P.includes("rgbww") || P.includes("xy") || P.length === 0;
     return {
       primaryEntityId: s,
@@ -1725,7 +1743,7 @@ let y = class extends D {
       attrs: o,
       brightnessPct: l,
       minKelvin: g,
-      maxKelvin: _,
+      maxKelvin: b,
       kelvin: k,
       rgb: m,
       hue: B,
@@ -1775,19 +1793,19 @@ let y = class extends D {
     return !e || e.length === 0 ? null : c`
       ${e.map((t) => {
       const i = this._isCustomToggleActive(t), s = t.entities || t.entity || t.entity_id, n = Array.isArray(s) ? s : s ? [s] : [], r = t.title || t.name || (n.length > 0 ? n.join(", ") : "Toggle"), o = t.icon || "mdi:lightbulb-outline";
-      let a = "", l = "", d = "", h = "";
-      return t.color && i && (d = t.color, l = t.color, h = `0 0 12px ${t.color}`), c`
+      let a = "", l = "", h = "", d = "";
+      return t.color && i && (h = t.color, l = t.color, d = `0 0 12px ${t.color}`), c`
           <ha-light-action-button
             variant="toggle"
             ?active=${i}
             .customBg=${a}
             .customBorder=${l}
-            .customColor=${d}
-            .customShadow=${h}
+            .customColor=${h}
+            .customShadow=${d}
             @click=${(p) => this._handleCustomToggle(t, p)}
             title="${r}"
           >
-            ${V(o, S.lightbulb, 20)}
+            ${V(o, E.lightbulb, 20)}
           </ha-light-action-button>
         `;
     })}
@@ -1795,7 +1813,7 @@ let y = class extends D {
   }
   _fireMoreInfo(e) {
     if (e.stopPropagation(), !this._config) return;
-    const t = this._getTargetEntityIds(), i = R(this._config.entity), s = t[0] || i[0];
+    const t = this._getTargetEntityIds(), i = D(this._config.entity), s = t[0] || i[0];
     s && A(this, "hass-more-info", { entityId: s });
   }
   _setMode(e) {
@@ -1983,7 +2001,7 @@ let y = class extends D {
   }
   _normalizeColorSubpresets() {
     const e = this._config;
-    return (e.color_presets ?? e.subpresets?.color ?? be).map((i) => typeof i == "string" ? { color: i, label: i } : { color: i.color, label: i.label ?? i.color });
+    return (e.color_presets ?? e.subpresets?.color ?? _e).map((i) => typeof i == "string" ? { color: i, label: i } : { color: i.color, label: i.label ?? i.color });
   }
   _applyBrightnessSubpreset(e) {
     !this.hass || !this._config || (this._isDragging = !1, this._clearLiveState(), e === 0 ? this.hass.callService("light", "turn_off", { entity_id: this._getTargetEntityId() }) : this.hass.callService("light", "turn_on", {
@@ -2206,9 +2224,9 @@ let y = class extends D {
             @load=${(l) => this._analyzeSelectionImage(l.target)}
           />
           <div class="light-selection-overlay">
-            ${t.map((l, d) => {
-        const h = l.x !== void 0 ? l.x : t.length > 1 ? Math.round(100 / (t.length + 1) * (d + 1)) : 50, p = l.y !== void 0 ? l.y : 50;
-        return this._renderLightItem(l, i, !0, h, p);
+            ${t.map((l, h) => {
+        const d = l.x !== void 0 ? l.x : t.length > 1 ? Math.round(100 / (t.length + 1) * (h + 1)) : 50, p = l.y !== void 0 ? l.y : 50;
+        return this._renderLightItem(l, i, !0, d, p);
       })}
           </div>
           ${this._selectionBox && (this._selectionBox.width > 2 || this._selectionBox.height > 2) ? c`
@@ -2237,14 +2255,14 @@ let y = class extends D {
   }
   _renderLightItem(e, t, i, s, n) {
     const r = this._selectedEntities.includes(e.entity), o = this.hass?.states[e.entity], a = o?.state === "on", l = o?.attributes || {};
-    let d = "#fed166";
-    l.rgb_color && Array.isArray(l.rgb_color) && l.rgb_color.length >= 3 && (d = `rgb(${l.rgb_color[0]}, ${l.rgb_color[1]}, ${l.rgb_color[2]})`);
-    let h = t !== "never";
-    e.showLabel !== void 0 && (h = e.showLabel);
-    const p = i && s !== void 0 && n !== void 0 ? `left: ${s}%; top: ${n}%;` : "", b = i && !!this._imageLightRegions[e.entity];
+    let h = "#fed166";
+    l.rgb_color && Array.isArray(l.rgb_color) && l.rgb_color.length >= 3 && (h = `rgb(${l.rgb_color[0]}, ${l.rgb_color[1]}, ${l.rgb_color[2]})`);
+    let d = t !== "never";
+    e.showLabel !== void 0 && (d = e.showLabel);
+    const p = i && s !== void 0 && n !== void 0 ? `left: ${s}%; top: ${n}%;` : "", _ = i && !!this._imageLightRegions[e.entity];
     return c`
       <div
-        class="light-item ${r ? "selected" : "unselected"} ${a ? "light-on" : "light-off"} ${b ? "bg-is-light" : ""} mode-${t}"
+        class="light-item ${r ? "selected" : "unselected"} ${a ? "light-on" : "light-off"} ${_ ? "bg-is-light" : ""} mode-${t}"
         data-entity="${e.entity}"
         style="${p}"
         @click=${(g) => this._handleLightClick(e.entity, g)}
@@ -2253,13 +2271,13 @@ let y = class extends D {
       >
         <div
           class="light-circle-btn"
-          style="${a ? `--light-active-color: ${d};` : ""}"
+          style="${a ? `--light-active-color: ${h};` : ""}"
         >
           <span class="light-circle-icon">
-            ${V(e.icon, S.lightbulb, 28)}
+            ${V(e.icon, E.lightbulb, 28)}
           </span>
         </div>
-        ${h ? c`
+        ${d ? c`
               <div class="light-label-slot">
                 <span class="light-label-badge">${e.name}</span>
               </div>
@@ -2269,13 +2287,13 @@ let y = class extends D {
   }
   render() {
     if (!this._config) return c``;
-    const e = this._getLightData(), t = this._isAdaptiveLightingOn(), i = this._isSubtitleEditable(), s = this._config.min_brightness ?? 0, n = this._config.max_brightness ?? 100, r = Math.max(1, this._config.preset_max_rows ?? 3), o = this._liveIsOn !== null ? this._liveIsOn : e.isOn, a = this._liveBrightness !== null ? this._liveBrightness : e.brightnessPct, l = this._liveKelvin !== null ? this._liveKelvin : e.kelvin, d = this._liveHue !== null ? this._liveHue : e.hue, h = this._liveRgb !== null ? this._liveRgb : e.rgb, p = {
+    const e = this._getLightData(), t = this._isAdaptiveLightingOn(), i = this._isSubtitleEditable(), s = this._config.min_brightness ?? 0, n = this._config.max_brightness ?? 100, r = Math.max(1, this._config.preset_max_rows ?? 3), o = this._liveIsOn !== null ? this._liveIsOn : e.isOn, a = this._liveBrightness !== null ? this._liveBrightness : e.brightnessPct, l = this._liveKelvin !== null ? this._liveKelvin : e.kelvin, h = this._liveHue !== null ? this._liveHue : e.hue, d = this._liveRgb !== null ? this._liveRgb : e.rgb, p = {
       ...e,
       isOn: o,
       brightnessPct: a,
       kelvin: l,
-      rgb: h
-    }, b = R(this._config.entity), g = b[0] || "", _ = this._config.name || (b.length === 1 ? this.hass?.states[g]?.attributes?.friendly_name : void 0) || e.attrs.friendly_name || e.primaryEntityId?.replace(/^[^.]+\./, "").replace(/_/g, " ") || g.replace(/^[^.]+\./, "").replace(/_/g, " ") || "Light", k = this._config.color_format || this._config.color_text_format || "rgb", m = this._config.show_brightness !== !1, B = e.supportsTemp && this._config.show_temperature !== !1 && this._config.show_temp !== !1, P = e.supportsColor && this._config.show_color !== !1, T = [];
+      rgb: d
+    }, _ = D(this._config.entity), g = _[0] || "", b = this._config.name || (_.length === 1 ? this.hass?.states[g]?.attributes?.friendly_name : void 0) || e.attrs.friendly_name || e.primaryEntityId?.replace(/^[^.]+\./, "").replace(/_/g, " ") || g.replace(/^[^.]+\./, "").replace(/_/g, " ") || "Light", k = this._config.color_format || this._config.color_text_format || "rgb", m = this._config.show_brightness !== !1, B = e.supportsTemp && this._config.show_temperature !== !1 && this._config.show_temp !== !1, P = e.supportsColor && this._config.show_color !== !1, T = [];
     m && T.push("brightness"), B && T.push("temp"), P && T.push("color"), T.length === 0 && T.push("brightness");
     const x = T.includes(this._mode) ? this._mode : T[0], L = Ye(
       x,
@@ -2283,9 +2301,9 @@ let y = class extends D {
       this._isDragging,
       a,
       l,
-      h,
+      d,
       k
-    ), q = this._config.icon || e.attrs.icon || "mdi:bed", et = this._config.show_presets !== !1 && Array.isArray(this._config.presets) ? this._config.presets : [], z = this._config.show_all_mode_buttons === !0, it = this._config.show_all_sliders === !0 || this._config.all_sliders === !0, U = T.length > 1, G = U && m && (z ? !0 : x !== "brightness"), Y = U && B && (z ? !0 : x !== "temp"), st = U && P && (z ? !0 : x !== "color"), ht = G || Y || st, K = o ? "#f8a555" : "#4a3c30", F = this._config.highlight_mode_buttons !== !1 && this._config.mode_button_highlights !== !1;
+    ), G = this._config.icon || e.attrs.icon || "mdi:bed", et = this._config.show_presets !== !1 && Array.isArray(this._config.presets) ? this._config.presets : [], z = this._config.show_all_mode_buttons === !0, it = this._config.show_all_sliders === !0 || this._config.all_sliders === !0, U = T.length > 1, q = U && m && (z ? !0 : x !== "brightness"), Y = U && B && (z ? !0 : x !== "temp"), st = U && P && (z ? !0 : x !== "color"), ht = q || Y || st, K = o ? "#f8a555" : "#4a3c30", F = this._config.highlight_mode_buttons !== !1 && this._config.mode_button_highlights !== !1;
     let wt = "", $t = "", St = "", O = "";
     if (F && o) {
       const f = Math.max(0.01, Math.min(1, a / 100));
@@ -2296,10 +2314,10 @@ let y = class extends D {
       const f = Mt(l, e.minKelvin, e.maxKelvin);
       Et = `rgba(${f.r}, ${f.g}, ${f.b}, 0.20)`, kt = `rgba(${f.r}, ${f.g}, ${f.b}, 0.45)`, At = `rgb(${f.r}, ${f.g}, ${f.b})`, Wt = `0 0 10px rgba(${f.r}, ${f.g}, ${f.b}, 0.35)`;
     }
-    let qt = "", Gt = "", Yt = "", Xt = "";
+    let Gt = "", qt = "", Yt = "", Xt = "";
     if (F && o && e.supportsColor) {
-      const f = h || e.rgb || { r: 255, g: 160, b: 64 };
-      qt = `rgba(${f.r}, ${f.g}, ${f.b}, 0.22)`, Gt = `rgba(${f.r}, ${f.g}, ${f.b}, 0.50)`, Yt = `rgb(${f.r}, ${f.g}, ${f.b})`, Xt = `0 0 12px rgba(${f.r}, ${f.g}, ${f.b}, 0.40)`;
+      const f = d || e.rgb || { r: 255, g: 160, b: 64 };
+      Gt = `rgba(${f.r}, ${f.g}, ${f.b}, 0.22)`, qt = `rgba(${f.r}, ${f.g}, ${f.b}, 0.50)`, Yt = `rgb(${f.r}, ${f.g}, ${f.b})`, Xt = `0 0 12px rgba(${f.r}, ${f.g}, ${f.b}, 0.40)`;
     }
     return c`
       <div class="card-container">
@@ -2312,10 +2330,10 @@ let y = class extends D {
               style="color: ${o ? "var(--primary-text)" : "var(--secondary-text)"};"
               @click=${this._fireMoreInfo}
             >
-              ${V(q, S.bed, 28)}
+              ${V(G, E.bed, 28)}
             </div>
             <div class="header-text-group">
-              <div class="title">${_}</div>
+              <div class="title">${b}</div>
               ${this._config.show_subtitle !== !1 ? this._isEditingSubtitle ? this._renderSubtitleEditor(k) : i ? c`
                       <div
                         class="subtitle editable"
@@ -2323,7 +2341,7 @@ let y = class extends D {
                         title="Click to edit value"
                       >
                         <span>${L}</span>
-                        <span class="subtitle-edit-icon">${jt(S.pencil, 12)}</span>
+                        <span class="subtitle-edit-icon">${jt(E.pencil, 12)}</span>
                       </div>
                     ` : c`
                       <div class="subtitle">${L}</div>
@@ -2340,7 +2358,7 @@ let y = class extends D {
                     @click=${this._toggleAdaptiveLighting}
                     title="Adaptive Lighting"
                   >
-                    ${V(this._config.adaptive_lighting_icon, S.sun, 22)}
+                    ${V(this._config.adaptive_lighting_icon, E.sun, 22)}
                   </ha-light-action-button>
                 ` : null}
             <ha-light-action-button
@@ -2349,7 +2367,7 @@ let y = class extends D {
               @click=${this._togglePower}
               title="Power Toggle"
             >
-              ${V(this._config.power_icon, S.power, 22)}
+              ${V(this._config.power_icon, E.power, 22)}
             </ha-light-action-button>
           </div>
         </div>
@@ -2368,7 +2386,7 @@ let y = class extends D {
                           .kelvin=${l}
                           .minKelvin=${e.minKelvin}
                           .maxKelvin=${e.maxKelvin}
-                          .hue=${d}
+                          .hue=${h}
                           .isOn=${o}
                           .fillColor=${K}
                           @slider-input=${this._onSliderInput}
@@ -2387,7 +2405,7 @@ let y = class extends D {
                           .kelvin=${l}
                           .minKelvin=${e.minKelvin}
                           .maxKelvin=${e.maxKelvin}
-                          .hue=${d}
+                          .hue=${h}
                           .isOn=${o}
                           .fillColor=${K}
                           @slider-input=${this._onSliderInput}
@@ -2406,7 +2424,7 @@ let y = class extends D {
                           .kelvin=${l}
                           .minKelvin=${e.minKelvin}
                           .maxKelvin=${e.maxKelvin}
-                          .hue=${d}
+                          .hue=${h}
                           .isOn=${o}
                           .fillColor=${K}
                           @slider-input=${this._onSliderInput}
@@ -2427,7 +2445,7 @@ let y = class extends D {
                   .kelvin=${l}
                   .minKelvin=${e.minKelvin}
                   .maxKelvin=${e.maxKelvin}
-                  .hue=${d}
+                  .hue=${h}
                   .isOn=${o}
                   .fillColor=${K}
                   @slider-input=${this._onSliderInput}
@@ -2436,7 +2454,7 @@ let y = class extends D {
 
                 ${ht ? c`
                       <div class="mode-buttons">
-                        ${G ? c`
+                        ${q ? c`
                               <ha-light-action-button
                                 variant="mode"
                                 ?active=${x === "brightness"}
@@ -2447,7 +2465,7 @@ let y = class extends D {
                                 @click=${() => this._setMode("brightness")}
                                 title="Brightness"
                               >
-                                ${V(this._config.brightness_icon, S.brightness, 20)}
+                                ${V(this._config.brightness_icon, E.brightness, 20)}
                               </ha-light-action-button>
                             ` : null}
                         ${Y ? c`
@@ -2461,21 +2479,21 @@ let y = class extends D {
                                 @click=${() => this._setMode("temp")}
                                 title="Color Temperature"
                               >
-                                ${V(this._config.temperature_icon, S.thermometer, 20)}
+                                ${V(this._config.temperature_icon, E.thermometer, 20)}
                               </ha-light-action-button>
                             ` : null}
                         ${st ? c`
                               <ha-light-action-button
                                 variant="mode"
                                 ?active=${x === "color"}
-                                .customBg=${qt}
-                                .customBorder=${Gt}
+                                .customBg=${Gt}
+                                .customBorder=${qt}
                                 .customColor=${Yt}
                                 .customShadow=${Xt}
                                 @click=${() => this._setMode("color")}
                                 title="Color"
                               >
-                                ${V(this._config.color_icon, S.palette, 20)}
+                                ${V(this._config.color_icon, E.palette, 20)}
                               </ha-light-action-button>
                             ` : null}
                       </div>
@@ -2490,12 +2508,12 @@ let y = class extends D {
         ${et.length > 0 ? c`
               <div class="presets-row" style="--preset-max-rows: ${r};">
                 ${et.map((f) => {
-      const ve = this._isPresetActive(f, p), dt = ft(f), Ct = f.kelvin !== void 0 ? Mt(f.kelvin, p.minKelvin, p.maxKelvin) : null, xe = f.icon_color || (typeof f.color == "string" && !dt ? f.color : dt ? `rgb(${dt.r}, ${dt.g}, ${dt.b})` : Ct ? `rgb(${Ct.r}, ${Ct.g}, ${Ct.b})` : "#f5b72e");
+      const ve = this._isPresetActive(f, p), dt = ft(f), Ct = f.kelvin !== void 0 ? Mt(f.kelvin, p.minKelvin, p.maxKelvin) : null, ye = f.icon_color || (typeof f.color == "string" && !dt ? f.color : dt ? `rgb(${dt.r}, ${dt.g}, ${dt.b})` : Ct ? `rgb(${Ct.r}, ${Ct.g}, ${Ct.b})` : "#f5b72e");
       return c`
                     <ha-light-preset-pill
                       .name=${f.name}
                       .icon=${f.icon || "mdi:palette"}
-                      .color=${xe}
+                      .color=${ye}
                       ?active=${ve}
                       @click=${() => this._applyPreset(f)}
                     ></ha-light-preset-pill>
@@ -2507,7 +2525,7 @@ let y = class extends D {
     `;
   }
 };
-y.styles = at`
+w.styles = at`
     :host {
       display: block;
       box-sizing: border-box;
@@ -3039,76 +3057,76 @@ y.styles = at`
       display: none;
     }
   `;
-$([
+S([
   v({ attribute: !1 })
-], y.prototype, "hass", 2);
-$([
+], w.prototype, "hass", 2);
+S([
   u()
-], y.prototype, "_config", 2);
-$([
+], w.prototype, "_config", 2);
+S([
   u()
-], y.prototype, "_mode", 2);
-$([
+], w.prototype, "_mode", 2);
+S([
   u()
-], y.prototype, "_isDragging", 2);
-$([
+], w.prototype, "_isDragging", 2);
+S([
   u()
-], y.prototype, "_liveBrightness", 2);
-$([
+], w.prototype, "_liveBrightness", 2);
+S([
   u()
-], y.prototype, "_liveKelvin", 2);
-$([
+], w.prototype, "_liveKelvin", 2);
+S([
   u()
-], y.prototype, "_liveHue", 2);
-$([
+], w.prototype, "_liveHue", 2);
+S([
   u()
-], y.prototype, "_liveRgb", 2);
-$([
+], w.prototype, "_liveRgb", 2);
+S([
   u()
-], y.prototype, "_liveIsOn", 2);
-$([
+], w.prototype, "_liveIsOn", 2);
+S([
   u()
-], y.prototype, "_localAdaptiveState", 2);
-$([
+], w.prototype, "_localAdaptiveState", 2);
+S([
   u()
-], y.prototype, "_isEditingSubtitle", 2);
-$([
+], w.prototype, "_isEditingSubtitle", 2);
+S([
   u()
-], y.prototype, "_editBrightness", 2);
-$([
+], w.prototype, "_editBrightness", 2);
+S([
   u()
-], y.prototype, "_editKelvin", 2);
-$([
+], w.prototype, "_editKelvin", 2);
+S([
   u()
-], y.prototype, "_editR", 2);
-$([
+], w.prototype, "_editR", 2);
+S([
   u()
-], y.prototype, "_editG", 2);
-$([
+], w.prototype, "_editG", 2);
+S([
   u()
-], y.prototype, "_editB", 2);
-$([
+], w.prototype, "_editB", 2);
+S([
   u()
-], y.prototype, "_editHex", 2);
-$([
+], w.prototype, "_editHex", 2);
+S([
   u()
-], y.prototype, "_lastColorFieldEdited", 2);
-$([
+], w.prototype, "_lastColorFieldEdited", 2);
+S([
   u()
-], y.prototype, "_selectedEntities", 2);
-$([
+], w.prototype, "_selectedEntities", 2);
+S([
   u()
-], y.prototype, "_isDragSelecting", 2);
-$([
+], w.prototype, "_isDragSelecting", 2);
+S([
   u()
-], y.prototype, "_selectionBox", 2);
-$([
+], w.prototype, "_selectionBox", 2);
+S([
   u()
-], y.prototype, "_imageLightRegions", 2);
-y = $([
+], w.prototype, "_imageLightRegions", 2);
+w = S([
   lt("ha-light-card")
-], y);
-var ri = Object.defineProperty, ai = Object.getOwnPropertyDescriptor, E = (e, t, i, s) => {
+], w);
+var ri = Object.defineProperty, ai = Object.getOwnPropertyDescriptor, $ = (e, t, i, s) => {
   for (var n = s > 1 ? void 0 : s ? ai(t, i) : t, r = e.length - 1, o; r >= 0; r--)
     (o = e[r]) && (n = (s ? o(t, i, n) : o(n)) || n);
   return s && n && ri(t, i, n), n;
@@ -3121,9 +3139,9 @@ const li = /* @__PURE__ */ new Set([
   "image/gif",
   "image/svg+xml"
 ]);
-let w = class extends D {
+let y = class extends R {
   constructor() {
-    super(...arguments), this._mainEntitySearch = "", this._mainEntityDropdownOpen = !1, this._adaptiveSearch = "", this._adaptiveDropdownOpen = !1, this._addLightSearch = "", this._addLightDropdownOpen = !1, this._uploadError = "", this._isDraggingFile = !1, this._newToggleEntities = "", this._newToggleIcon = "", this._newToggleName = "", this._newBrightnessSubpreset = "", this._newTempSubpreset = "", this._newColorSubpreset = "#FF9500", this._addPresetMode = "closed", this._scenePresetSearch = "", this._dragReorderList = null, this._dragReorderIndex = null, this._dragOverIndex = null, this._onReorderMoveBound = (e) => this._onReorderMove(e), this._onReorderUpBound = (e) => this._onReorderUp(e);
+    super(...arguments), this._mainEntitySearch = "", this._mainEntityDropdownOpen = !1, this._adaptiveSearch = "", this._adaptiveDropdownOpen = !1, this._groupEntitySearch = "", this._groupEntityDropdownOpen = !1, this._addLightSearch = "", this._addLightDropdownOpen = !1, this._uploadError = "", this._isDraggingFile = !1, this._newToggleEntities = "", this._newToggleIcon = "", this._newToggleName = "", this._newBrightnessSubpreset = "", this._newTempSubpreset = "", this._newColorSubpreset = "#FF9500", this._addPresetMode = "closed", this._scenePresetSearch = "", this._dragReorderList = null, this._dragReorderIndex = null, this._dragOverIndex = null, this._onReorderMoveBound = (e) => this._onReorderMove(e), this._onReorderUpBound = (e) => this._onReorderUp(e);
   }
   connectedCallback() {
     super.connectedCallback(), customElements.get("ha-icon-picker") || (window.loadCardHelpers?.()?.then(() => {
@@ -3188,14 +3206,14 @@ let w = class extends D {
     return n.sort((r, o) => {
       const a = r.entity_id, l = o.entity_id;
       if (t === "switch") {
-        const p = a.includes("adaptive_lighting") ? 0 : 1, b = l.includes("adaptive_lighting") ? 0 : 1;
-        if (p !== b) return p - b;
+        const p = a.includes("adaptive_lighting") ? 0 : 1, _ = l.includes("adaptive_lighting") ? 0 : 1;
+        if (p !== _) return p - _;
       } else if (!t) {
-        const p = (_) => _.startsWith("light.") ? 0 : _.startsWith("group.") ? 1 : 2, b = p(a), g = p(l);
-        if (b !== g) return b - g;
+        const p = (b) => b.startsWith("light.") ? 0 : b.startsWith("group.") ? 1 : 2, _ = p(a), g = p(l);
+        if (_ !== g) return _ - g;
       }
-      const d = String(r.attributes?.friendly_name || a).toLowerCase(), h = String(o.attributes?.friendly_name || l).toLowerCase();
-      return d.localeCompare(h);
+      const h = String(r.attributes?.friendly_name || a).toLowerCase(), d = String(o.attributes?.friendly_name || l).toLowerCase();
+      return h.localeCompare(d);
     }), n;
   }
   _setMainEntities(e) {
@@ -3207,17 +3225,22 @@ let w = class extends D {
     }, A(this, "config-changed", { config: this._config }), this.requestUpdate();
   }
   _toggleMainEntity(e) {
-    const t = R(this._config?.entity);
+    const t = D(this._config?.entity);
     t.includes(e) ? this._setMainEntities(t.filter((i) => i !== e)) : this._setMainEntities([...t, e]);
   }
   _removeMainEntity(e) {
-    const t = R(this._config?.entity);
+    const t = D(this._config?.entity);
     this._setMainEntities(t.filter((i) => i !== e));
   }
   _selectAdaptiveEntity(e) {
     if (!this._config) return;
     const t = { ...this._config };
     e ? t.adaptive_lighting_entity = e : delete t.adaptive_lighting_entity, this._config = t, this._adaptiveSearch = "", this._adaptiveDropdownOpen = !1, A(this, "config-changed", { config: this._config }), this.requestUpdate();
+  }
+  _selectGroupEntity(e) {
+    if (!this._config) return;
+    const t = { ...this._config }, i = e?.trim();
+    delete t.zigbee_group, i ? t.group_entity = i : delete t.group_entity, this._config = t, this._groupEntitySearch = "", this._groupEntityDropdownOpen = !1, A(this, "config-changed", { config: this._config }), this.requestUpdate();
   }
   _getEffectiveSelectionEntities() {
     return this._config ? Array.isArray(this._config.entities) ? this._config.entities : Vt(this._config.entity, this.hass?.states) : [];
@@ -3564,7 +3587,7 @@ let w = class extends D {
     return !!(this._config && (this._config.color_presets !== void 0 || this._config.subpresets?.color !== void 0));
   }
   _getEffectiveColorSubpresets() {
-    return (this._config?.color_presets ?? this._config?.subpresets?.color ?? be).map(
+    return (this._config?.color_presets ?? this._config?.subpresets?.color ?? _e).map(
       (t) => typeof t == "string" ? { color: t } : { color: t.color, label: t.label }
     );
   }
@@ -3605,7 +3628,7 @@ let w = class extends D {
   }
   _renderMainEntityPicker() {
     if (!this._config) return c``;
-    const e = R(this._config.entity), t = this._getFilteredHassEntities(this._mainEntitySearch).slice(0, 80);
+    const e = D(this._config.entity), t = this._getFilteredHassEntities(this._mainEntitySearch).slice(0, 80);
     return c`
       <div class="form-row">
         <label>Entity (Required — Select one or multiple)</label>
@@ -3779,6 +3802,105 @@ let w = class extends D {
     }) : c`
                         <div class="dropdown-empty">No matching switch.* entities found.</div>
                       `}
+                </div>
+              ` : null}
+        </div>
+      </div>
+    `;
+  }
+  _renderGroupEntityPicker() {
+    if (!this._config) return c``;
+    const e = this._config.group_entity || this._config.zigbee_group || "", t = e ? this.hass?.states[e]?.attributes?.friendly_name : void 0, i = this._getFilteredHassEntities(this._groupEntitySearch).filter(
+      (r) => r.entity_id.startsWith("light.") || r.entity_id.startsWith("group.")
+    ), s = this._groupEntitySearch.trim(), n = s ? i.some((r) => r.entity_id === s) : !0;
+    return c`
+      <div class="form-row">
+        <label>Group Command Entity (Optional — Sent to when all lights are selected)</label>
+        <div class="dropdown-wrap">
+          <div class="search-input-row">
+            <input
+              type="text"
+              .value=${this._groupEntityDropdownOpen ? this._groupEntitySearch : t ? `${t} (${e})` : e}
+              @focus=${() => {
+      this._groupEntitySearch = "", this._groupEntityDropdownOpen = !0;
+    }}
+              @input=${(r) => {
+      this._groupEntitySearch = r.target.value, this._groupEntityDropdownOpen = !0;
+    }}
+              @blur=${() => {
+      setTimeout(() => {
+        this._groupEntityDropdownOpen = !1;
+      }, 160);
+    }}
+              @keydown=${(r) => {
+      r.key === "Escape" ? this._groupEntityDropdownOpen = !1 : r.key === "Enter" && s && (r.preventDefault(), i.length > 0 && n ? this._selectGroupEntity(s) : i.length === 1 ? this._selectGroupEntity(i[0].entity_id) : this._selectGroupEntity(s));
+    }}
+              placeholder="None (send to individual lights) — Search light.* / group.* entities"
+            />
+            ${e ? c`
+                  <button
+                    type="button"
+                    class="clear-input-btn"
+                    @mousedown=${(r) => {
+      r.preventDefault(), this._selectGroupEntity(void 0);
+    }}
+                    title="Clear group entity"
+                  >
+                    ✕
+                  </button>
+                ` : null}
+          </div>
+
+          ${this._groupEntityDropdownOpen ? c`
+                <div class="entity-dropdown">
+                  <div
+                    class="dropdown-item ${e ? "" : "is-selected"}"
+                    @mousedown=${(r) => {
+      r.preventDefault(), this._selectGroupEntity(void 0);
+    }}
+                  >
+                    <div class="dropdown-item-text">
+                      <span class="dropdown-item-name">None (Individual Lights)</span>
+                      <span class="dropdown-item-id">Send commands to each selected light individually</span>
+                    </div>
+                    ${e ? null : c`<span style="color: #f59e0b; font-weight: 700;">✓</span>`}
+                  </div>
+                  ${i.length > 0 ? i.map((r) => {
+      const o = r.entity_id, a = r.attributes?.friendly_name || o, l = o.split(".")[0], h = e === o;
+      return c`
+                          <div
+                            class="dropdown-item ${h ? "is-selected" : ""}"
+                            @mousedown=${(d) => {
+        d.preventDefault(), this._selectGroupEntity(o);
+      }}
+                          >
+                            <div class="dropdown-item-text">
+                              <span class="dropdown-item-name">${a}</span>
+                              <span class="dropdown-item-id">${o}</span>
+                            </div>
+                            <div class="dropdown-item-meta">
+                              <span class="domain-badge">${l}</span>
+                              ${h ? c`<span style="color: #f59e0b; font-weight: 700;">✓</span>` : null}
+                            </div>
+                          </div>
+                        `;
+    }) : c`
+                        <div class="dropdown-empty">No matching light.* or group.* entities found.</div>
+                      `}
+                  ${s && !n ? c`
+                        <div
+                          class="dropdown-item"
+                          @mousedown=${(r) => {
+      r.preventDefault(), this._selectGroupEntity(s);
+    }}
+                        >
+                          <div class="dropdown-item-text">
+                            <span class="dropdown-item-name">Use "${s}"</span>
+                            <span class="dropdown-item-id">Set custom group entity ID manually</span>
+                          </div>
+                          <span class="domain-badge">manual</span>
+                        </div>
+                      ` : null}
                 </div>
               ` : null}
         </div>
@@ -3970,10 +4092,10 @@ let w = class extends D {
 
         <div class="entity-list" data-reorder-list="presets">
           ${e.length > 0 ? e.map((o, a) => {
-      const l = ft(o), d = l ? vt(l.r, l.g, l.b) : "", h = this._dragReorderList === "presets" && this._dragReorderIndex === a, b = this._dragReorderList === "presets" && this._dragReorderIndex !== null && this._dragOverIndex === a && this._dragReorderIndex !== a ? this._dragReorderIndex < a ? "drop-after" : "drop-before" : "";
+      const l = ft(o), h = l ? vt(l.r, l.g, l.b) : "", d = this._dragReorderList === "presets" && this._dragReorderIndex === a, _ = this._dragReorderList === "presets" && this._dragReorderIndex !== null && this._dragOverIndex === a && this._dragReorderIndex !== a ? this._dragReorderIndex < a ? "drop-after" : "drop-before" : "";
       return c`
                   <div
-                    class="entity-item-row light-edit-row ${h ? "is-dragging-row" : ""} ${b}"
+                    class="entity-item-row light-edit-row ${d ? "is-dragging-row" : ""} ${_}"
                     data-reorder-idx=${a}
                   >
                     <div class="entity-row-top">
@@ -4037,7 +4159,7 @@ let w = class extends D {
                           <input
                             type="color"
                             class="color-swatch-input"
-                            .value=${d || "#ffa657"}
+                            .value=${h || "#ffa657"}
                             @input=${(g) => this._updatePresetRgb(a, g.target.value)}
                             title=${l ? `RGB: ${l.r}, ${l.g}, ${l.b}` : "Set RGB color"}
                           />
@@ -4283,8 +4405,8 @@ let w = class extends D {
                   style="width: 66px;"
                   .value=${o.label ?? o.color}
                   @change=${(l) => {
-        const d = l.target.value.trim(), h = H(d);
-        h ? this._updateColorSubpreset(a, vt(h.r, h.g, h.b)) : this._updateColorSubpreset(a, o.color, d);
+        const h = l.target.value.trim(), d = H(h);
+        d ? this._updateColorSubpreset(a, vt(d.r, d.g, d.b)) : this._updateColorSubpreset(a, o.color, h);
       }}
                   title="Hex color or custom label"
                 />
@@ -4321,7 +4443,7 @@ let w = class extends D {
   }
   render() {
     if (!this.hass || !this._config) return c``;
-    const e = qe(this._config, this.hass?.states);
+    const e = Ge(this._config, this.hass?.states);
     return c`
       <div class="card-config">
         <!-- Main Entity Picker (Multi-select Searchable Dropdown) -->
@@ -4634,6 +4756,9 @@ let w = class extends D {
           />
         </div>
 
+        <!-- Optional Group Command Entity -->
+        ${this._renderGroupEntityPicker()}
+
         <div class="form-row">
           <label>Light Labels Mode</label>
           <select
@@ -4791,7 +4916,7 @@ let w = class extends D {
       const t = this._getEffectiveSelectionEntities(), i = this._getFilteredHassEntities(this._addLightSearch).slice(0, 60);
       return c`
                 ${t.length > 0 ? t.map((s, n) => {
-        const r = typeof s == "string" ? s : s.entity, o = typeof s == "object" ? s.name : void 0, a = typeof s == "object" ? s.icon : void 0, l = typeof s == "object" ? s.x ?? s.x_position ?? s.left : void 0, d = typeof s == "object" ? s.y ?? s.y_position ?? s.top : void 0, h = this.hass?.states[r], p = h?.attributes?.friendly_name || r.replace(/^[^.]+\./, "").replace(/_/g, " "), b = h?.attributes?.icon || "mdi:lightbulb", g = this._dragReorderList === "lights" && this._dragReorderIndex === n, k = this._dragReorderList === "lights" && this._dragReorderIndex !== null && this._dragOverIndex === n && this._dragReorderIndex !== n ? this._dragReorderIndex < n ? "drop-after" : "drop-before" : "";
+        const r = typeof s == "string" ? s : s.entity, o = typeof s == "object" ? s.name : void 0, a = typeof s == "object" ? s.icon : void 0, l = typeof s == "object" ? s.x ?? s.x_position ?? s.left : void 0, h = typeof s == "object" ? s.y ?? s.y_position ?? s.top : void 0, d = this.hass?.states[r], p = d?.attributes?.friendly_name || r.replace(/^[^.]+\./, "").replace(/_/g, " "), _ = d?.attributes?.icon || "mdi:lightbulb", g = this._dragReorderList === "lights" && this._dragReorderIndex === n, k = this._dragReorderList === "lights" && this._dragReorderIndex !== null && this._dragOverIndex === n && this._dragReorderIndex !== n ? this._dragReorderIndex < n ? "drop-after" : "drop-before" : "";
         return c`
                         <div
                           class="entity-item-row light-edit-row ${g ? "is-dragging-row" : ""} ${k}"
@@ -4811,7 +4936,7 @@ let w = class extends D {
           a,
           (m) => this._updateEntityField(n, "icon", m),
           {
-            placeholder: b,
+            placeholder: _,
             className: "entity-icon-input",
             title: "Optional MDI icon (e.g. mdi:lamp)"
           }
@@ -4851,7 +4976,7 @@ let w = class extends D {
                                   min="0"
                                   max="100"
                                   step="1"
-                                  .value=${d !== void 0 ? String(d) : ""}
+                                  .value=${h !== void 0 ? String(h) : ""}
                                   @change=${(m) => this._updateEntityCoord(n, "y", m)}
                                   placeholder="auto"
                                   title="Y position on image (0 - 100%)"
@@ -5000,7 +5125,7 @@ let w = class extends D {
     `;
   }
 };
-w.styles = at`
+y.styles = at`
     .card-config {
       display: flex;
       flex-direction: column;
@@ -5772,76 +5897,82 @@ w.styles = at`
       pointer-events: none;
     }
   `;
-E([
+$([
   v({ attribute: !1 })
-], w.prototype, "hass", 2);
-E([
+], y.prototype, "hass", 2);
+$([
   u()
-], w.prototype, "_config", 2);
-E([
+], y.prototype, "_config", 2);
+$([
   u()
-], w.prototype, "_mainEntitySearch", 2);
-E([
+], y.prototype, "_mainEntitySearch", 2);
+$([
   u()
-], w.prototype, "_mainEntityDropdownOpen", 2);
-E([
+], y.prototype, "_mainEntityDropdownOpen", 2);
+$([
   u()
-], w.prototype, "_adaptiveSearch", 2);
-E([
+], y.prototype, "_adaptiveSearch", 2);
+$([
   u()
-], w.prototype, "_adaptiveDropdownOpen", 2);
-E([
+], y.prototype, "_adaptiveDropdownOpen", 2);
+$([
   u()
-], w.prototype, "_addLightSearch", 2);
-E([
+], y.prototype, "_groupEntitySearch", 2);
+$([
   u()
-], w.prototype, "_addLightDropdownOpen", 2);
-E([
+], y.prototype, "_groupEntityDropdownOpen", 2);
+$([
   u()
-], w.prototype, "_uploadError", 2);
-E([
+], y.prototype, "_addLightSearch", 2);
+$([
   u()
-], w.prototype, "_isDraggingFile", 2);
-E([
+], y.prototype, "_addLightDropdownOpen", 2);
+$([
   u()
-], w.prototype, "_newToggleEntities", 2);
-E([
+], y.prototype, "_uploadError", 2);
+$([
   u()
-], w.prototype, "_newToggleIcon", 2);
-E([
+], y.prototype, "_isDraggingFile", 2);
+$([
   u()
-], w.prototype, "_newToggleName", 2);
-E([
+], y.prototype, "_newToggleEntities", 2);
+$([
   u()
-], w.prototype, "_newBrightnessSubpreset", 2);
-E([
+], y.prototype, "_newToggleIcon", 2);
+$([
   u()
-], w.prototype, "_newTempSubpreset", 2);
-E([
+], y.prototype, "_newToggleName", 2);
+$([
   u()
-], w.prototype, "_newColorSubpreset", 2);
-E([
+], y.prototype, "_newBrightnessSubpreset", 2);
+$([
   u()
-], w.prototype, "_addPresetMode", 2);
-E([
+], y.prototype, "_newTempSubpreset", 2);
+$([
   u()
-], w.prototype, "_scenePresetSearch", 2);
-E([
+], y.prototype, "_newColorSubpreset", 2);
+$([
   u()
-], w.prototype, "_dragReorderList", 2);
-E([
+], y.prototype, "_addPresetMode", 2);
+$([
   u()
-], w.prototype, "_dragReorderIndex", 2);
-E([
+], y.prototype, "_scenePresetSearch", 2);
+$([
   u()
-], w.prototype, "_dragOverIndex", 2);
-w = E([
+], y.prototype, "_dragReorderList", 2);
+$([
+  u()
+], y.prototype, "_dragReorderIndex", 2);
+$([
+  u()
+], y.prototype, "_dragOverIndex", 2);
+y = $([
   lt("ha-light-card-editor")
-], w);
+], y);
 const ci = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
   __proto__: null,
   get HaLightCardEditor() {
-    return w;
+    return y;
   }
 }, Symbol.toStringTag, { value: "Module" }));
 window.customCards = window.customCards || [];

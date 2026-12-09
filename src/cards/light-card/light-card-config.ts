@@ -69,6 +69,8 @@ export interface LightCardConfig extends LovelaceCardConfig {
   type: string;
   entity: string | string[];
   entities?: (string | LightEntityConfig)[];
+  group_entity?: string;
+  zigbee_group?: string;
   show_light_selection?: boolean;
   enable_light_selection?: boolean;
   light_label_mode?: "always" | "hover" | "selected" | "never";

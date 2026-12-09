@@ -50,6 +50,12 @@ export class HaLightCardEditor extends LitElement implements LovelaceCardEditor 
   private _adaptiveDropdownOpen = false;
 
   @state()
+  private _groupEntitySearch = "";
+
+  @state()
+  private _groupEntityDropdownOpen = false;
+
+  @state()
   private _addLightSearch = "";
 
   @state()
@@ -263,6 +269,23 @@ export class HaLightCardEditor extends LitElement implements LovelaceCardEditor 
     this._config = newConfig;
     this._adaptiveSearch = "";
     this._adaptiveDropdownOpen = false;
+    fireEvent(this, "config-changed", { config: this._config });
+    this.requestUpdate();
+  }
+
+  private _selectGroupEntity(entityId?: string): void {
+    if (!this._config) return;
+    const newConfig = { ...this._config };
+    const trimmed = entityId?.trim();
+    delete newConfig.zigbee_group;
+    if (trimmed) {
+      newConfig.group_entity = trimmed;
+    } else {
+      delete newConfig.group_entity;
+    }
+    this._config = newConfig;
+    this._groupEntitySearch = "";
+    this._groupEntityDropdownOpen = false;
     fireEvent(this, "config-changed", { config: this._config });
     this.requestUpdate();
   }
@@ -1942,6 +1965,148 @@ export class HaLightCardEditor extends LitElement implements LovelaceCardEditor 
     `;
   }
 
+  private _renderGroupEntityPicker() {
+    if (!this._config) return html``;
+    const current = this._config.group_entity || this._config.zigbee_group || "";
+    const currentName = current ? this.hass?.states[current]?.attributes?.friendly_name : undefined;
+    const candidates = this._getFilteredHassEntities(this._groupEntitySearch).filter(
+      (s) => s.entity_id.startsWith("light.") || s.entity_id.startsWith("group.")
+    );
+    const rawQuery = this._groupEntitySearch.trim();
+    const hasExactMatch = rawQuery ? candidates.some((s) => s.entity_id === rawQuery) : true;
+
+    return html`
+      <div class="form-row">
+        <label>Group Command Entity (Optional — Sent to when all lights are selected)</label>
+        <div class="dropdown-wrap">
+          <div class="search-input-row">
+            <input
+              type="text"
+              .value=${this._groupEntityDropdownOpen
+                ? this._groupEntitySearch
+                : currentName
+                ? `${currentName} (${current})`
+                : current}
+              @focus=${() => {
+                this._groupEntitySearch = "";
+                this._groupEntityDropdownOpen = true;
+              }}
+              @input=${(e: Event) => {
+                this._groupEntitySearch = (e.target as HTMLInputElement).value;
+                this._groupEntityDropdownOpen = true;
+              }}
+              @blur=${() => {
+                setTimeout(() => {
+                  this._groupEntityDropdownOpen = false;
+                }, 160);
+              }}
+              @keydown=${(e: KeyboardEvent) => {
+                if (e.key === "Escape") {
+                  this._groupEntityDropdownOpen = false;
+                } else if (e.key === "Enter" && rawQuery) {
+                  e.preventDefault();
+                  if (candidates.length > 0 && hasExactMatch) {
+                    this._selectGroupEntity(rawQuery);
+                  } else if (candidates.length === 1) {
+                    this._selectGroupEntity(candidates[0].entity_id);
+                  } else {
+                    this._selectGroupEntity(rawQuery);
+                  }
+                }
+              }}
+              placeholder="None (send to individual lights) — Search light.* / group.* entities"
+            />
+            ${current
+              ? html`
+                  <button
+                    type="button"
+                    class="clear-input-btn"
+                    @mousedown=${(e: MouseEvent) => {
+                      e.preventDefault();
+                      this._selectGroupEntity(undefined);
+                    }}
+                    title="Clear group entity"
+                  >
+                    ✕
+                  </button>
+                `
+              : null}
+          </div>
+
+          ${this._groupEntityDropdownOpen
+            ? html`
+                <div class="entity-dropdown">
+                  <div
+                    class="dropdown-item ${!current ? "is-selected" : ""}"
+                    @mousedown=${(e: MouseEvent) => {
+                      e.preventDefault();
+                      this._selectGroupEntity(undefined);
+                    }}
+                  >
+                    <div class="dropdown-item-text">
+                      <span class="dropdown-item-name">None (Individual Lights)</span>
+                      <span class="dropdown-item-id">Send commands to each selected light individually</span>
+                    </div>
+                    ${!current
+                      ? html`<span style="color: #f59e0b; font-weight: 700;">✓</span>`
+                      : null}
+                  </div>
+                  ${candidates.length > 0
+                    ? candidates.map((stateObj) => {
+                        const id = stateObj.entity_id;
+                        const name = stateObj.attributes?.friendly_name || id;
+                        const domain = id.split(".")[0];
+                        const isSelected = current === id;
+
+                        return html`
+                          <div
+                            class="dropdown-item ${isSelected ? "is-selected" : ""}"
+                            @mousedown=${(e: MouseEvent) => {
+                              e.preventDefault();
+                              this._selectGroupEntity(id);
+                            }}
+                          >
+                            <div class="dropdown-item-text">
+                              <span class="dropdown-item-name">${name}</span>
+                              <span class="dropdown-item-id">${id}</span>
+                            </div>
+                            <div class="dropdown-item-meta">
+                              <span class="domain-badge">${domain}</span>
+                              ${isSelected
+                                ? html`<span style="color: #f59e0b; font-weight: 700;">✓</span>`
+                                : null}
+                            </div>
+                          </div>
+                        `;
+                      })
+                    : html`
+                        <div class="dropdown-empty">No matching light.* or group.* entities found.</div>
+                      `}
+                  ${rawQuery && !hasExactMatch
+                    ? html`
+                        <div
+                          class="dropdown-item"
+                          @mousedown=${(e: MouseEvent) => {
+                            e.preventDefault();
+                            this._selectGroupEntity(rawQuery);
+                          }}
+                        >
+                          <div class="dropdown-item-text">
+                            <span class="dropdown-item-name">Use "${rawQuery}"</span>
+                            <span class="dropdown-item-id">Set custom group entity ID manually</span>
+                          </div>
+                          <span class="domain-badge">manual</span>
+                        </div>
+                      `
+                    : null}
+                </div>
+              `
+            : null}
+        </div>
+      </div>
+    `;
+  }
+
   private _renderAddPresetControl() {
     if (this._addPresetMode === "closed") {
       return html`
@@ -2886,6 +3051,9 @@ export class HaLightCardEditor extends LitElement implements LovelaceCardEditor 
             @change=${this._valueChanged}
           />
         </div>
+
+        <!-- Optional Group Command Entity -->
+        ${this._renderGroupEntityPicker()}
 
         <div class="form-row">
           <label>Light Labels Mode</label>

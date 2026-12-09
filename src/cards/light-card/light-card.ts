@@ -601,13 +601,36 @@ export class HaLightCard extends LitElement implements LovelaceCard {
     );
   }
 
+  private _getGroupEntity(): string | undefined {
+    const raw = this._config?.group_entity || this._config?.zigbee_group;
+    return typeof raw === "string" && raw.trim().length > 0 ? raw.trim() : undefined;
+  }
+
+  private _areAllSelectionLightsSelected(): boolean {
+    const available = this._getAvailableEntities();
+    if (available.length === 0) return true;
+    if (this._selectedEntities.length === 0) return true;
+    const selectedSet = new Set(this._selectedEntities);
+    return available.every((item) => selectedSet.has(item.entity));
+  }
+
   private _getTargetEntityIds(): string[] {
     const isSelectionEnabled = Boolean(
       this._config?.show_light_selection || this._config?.enable_light_selection
     );
-    if (isSelectionEnabled && this._selectedEntities.length > 0) {
-      return this._selectedEntities;
+    const groupEntity = this._getGroupEntity();
+
+    if (isSelectionEnabled) {
+      if (groupEntity && this._areAllSelectionLightsSelected()) {
+        return [groupEntity];
+      }
+      if (this._selectedEntities.length > 0) {
+        return this._selectedEntities;
+      }
+    } else if (groupEntity) {
+      return [groupEntity];
     }
+
     return getMainEntityIds(this._config?.entity);
   }
 
