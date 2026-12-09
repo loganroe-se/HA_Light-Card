@@ -2741,6 +2741,9 @@ export class HaLightCardEditor extends LitElement implements LovelaceCardEditor 
         <!-- Main Entity Picker (Multi-select Searchable Dropdown) -->
         ${this._renderMainEntityPicker()}
 
+        <!-- Optional Group Command Entity -->
+        ${this._renderGroupEntityPicker()}
+
         <!-- Custom Title -->
         <div class="form-row">
           <label>Name (Optional)</label>
@@ -3051,9 +3054,6 @@ export class HaLightCardEditor extends LitElement implements LovelaceCardEditor 
             @change=${this._valueChanged}
           />
         </div>
-
-        <!-- Optional Group Command Entity -->
-        ${this._renderGroupEntityPicker()}
 
         <div class="form-row">
           <label>Light Labels Mode</label>
